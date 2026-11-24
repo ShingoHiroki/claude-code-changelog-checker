@@ -1,0 +1,372 @@
+{
+  "version": "2.1.331",
+  "tagName": "v2.1.331",
+  "publishedAt": "2026-11-23T21:34:41Z",
+  "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331",
+  "counts": {
+    "破壊的変更": 0,
+    "新機能": 8,
+    "改善": 7,
+    "その他": 88,
+    "バグ修正": 32
+  },
+  "hasBreakingChanges": false,
+  "sections": [
+    {
+      "category": "新機能",
+      "items": [
+        {
+          "title": "ターミナルでのCode Modeサポート追加",
+          "description": "Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry、AWS 上の Claude Platform でターミナルセッションに Code Mode をサポートしました。"
+        },
+        {
+          "title": "`oidc.groups_jsonpath` の追加",
+          "description": "`Claude apps gateway` に `oidc.groups_jsonpath` を追加し、JSONPath（RFC 9535）のサブセットでオブジェクトリストの一致エントリからグループを取得できるようにしました。"
+        },
+        {
+          "title": "`claude doctor` に API 接続性セクションを追加",
+          "description": "`claude doctor` に API への到達可否を報告するセクションを追加し、HTTP ステータスやエラー、テスト未実施の理由を示します。"
+        },
+        {
+          "title": "タップモード音声入力停止時の通知追加",
+          "description": "認識された音声が15秒間無い、または2分上限に達した場合に、タップモード音声ディクテーションが自動停止したことを通知します。"
+        },
+        {
+          "title": "`CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` 環境変数追加",
+          "description": "プロキシで圧縮レスポンスが切断される場合に、圧縮されていないモデルレスポンスを要求できるようにする環境変数を追加しました（自己ホストランナーや Remote Control では未推奨）。"
+        },
+        {
+          "title": "`CLAUDE_GATEWAY_IDP_CONNECT_BY_HOSTNAME` の追加",
+          "description": "`Claude apps gateways` で `oidc.use_proxy: true` とした場合、`NO_PROXY` が設定されていてもプロキシに `https` IdP のホスト名を渡すようにしました。"
+        },
+        {
+          "title": "`claude_code.llm_request` トレースに使用情報を追加",
+          "description": "`claude_code.llm_request` のトレーススパンに `gen_ai.usage.*`、`gen_ai.response.model`、`gen_ai.operation.name` を追加し、`gen_ai.usage.input_tokens` にはプロンプトキャッシュトークンが含まれます。"
+        },
+        {
+          "title": "プラグインマニフェストに `optionalDependencies` を追加",
+          "description": "プラグインが別プラグインを依存としてインストールでき、個別に無効化またはアンインストールできる `optionalDependencies` をプラグインマニフェストに導入しました。"
+        }
+      ]
+    },
+    {
+      "category": "改善",
+      "items": [
+        {
+          "title": "スクリーンリーダーモードの入力速度向上",
+          "description": "長時間セッションで特に、スクリーンリーダーモードの入力速度を改善しました。"
+        },
+        {
+          "title": "起動時間の改善",
+          "description": "直前に開始したセッションはモデルリスト待機をしなくなり、`.claude/settings.local.json` が無い git リポジトリ外でも git 待機がなくなりました。"
+        },
+        {
+          "title": "プラグイン自動更新通知の改善",
+          "description": "新たに依存としてインストールされたプラグインを、更新されたプラグインとは別に表示するようにしました。"
+        },
+        {
+          "title": "Code Mode ツール検索の改善",
+          "description": "MCP ツールの説明、制限、フォーマット、デフォルトをより多く表示するように検索結果を改善しました。"
+        },
+        {
+          "title": "コンソールサインインリンクの短縮",
+          "description": "`/login` および `claude auth login --console` で表示されるコンソールサインインリンクが大幅に短くなりました。"
+        },
+        {
+          "title": "アーティファクト一覧にウェブページ表示を追加",
+          "description": "Claude のアーティファクトリストにウェブページをマークし、Claude Docs コネクタで開こうとする可能性を減らしました。"
+        },
+        {
+          "title": "短いターミナルのフォルダ信頼プロンプト改善",
+          "description": "全画面 `/cd` と `/add-dir` が選択肢を少ない行で表示し、起動時のプロンプトは警告が多い場合でもフォルダパスを表示したままにします。"
+        }
+      ]
+    },
+    {
+      "category": "その他",
+      "items": [
+        {
+          "title": "FAT32/ exFAT でのファイル書き込み時の権限要求を修正",
+          "description": "Windows で FAT32 および exFAT ドライブ上のファイル書き込みがプラグインセッション中に毎回権限を要求していた問題を修正しました。"
+        },
+        {
+          "title": "古い Claude Desktop インストーラの誤ダウンロードを修正",
+          "description": "Windows で `/desktop` が古い Claude Desktop インストーラをダウンロードし、古いインストールフォルダが残っているとアップデートを要求していた問題を修正しました。"
+        },
+        {
+          "title": "メモリ不足時のクラッシュ可能性を修正",
+          "description": "Windows でメモリがほぼ枯渇した際に発生する可能性があったクラッシュを修正しました。"
+        },
+        {
+          "title": "レジストリ設定の非ASCII文字での起動失敗を修正",
+          "description": "Windows でレジストリの管理設定に日本語など非ASCII文字が含まれると Claude Code が起動しない問題（anthropics/claude-code#93280）を修正しました。"
+        },
+        {
+          "title": "Remote Control クライアントで新サブエージェントの手順が表示されない問題を修正",
+          "description": "Windows で Remote Control クライアントが新しいサブエージェントの手順を表示しない問題を修正しました。"
+        },
+        {
+          "title": "カスタムシェル起動ファイルなし環境での最初の Bash コマンド速度を改善",
+          "description": "Windows でカスタムシェルの起動ファイルが無いマシンにおけるセッション開始時の最初の Bash コマンド実行速度を改善しました。"
+        },
+        {
+          "title": "/ide の自動接続停止確認とサブエージェントの /clear /compact /rewind の質問順序を変更",
+          "description": "`/ide` の自動接続停止確認とサブエージェントビューでの `/clear`、`/compact`、`/rewind` の質問で Yes が先に表示されるように変更しました。Down+Enter で No を選択できます。"
+        },
+        {
+          "title": "`PermissionDenied` フックの `retry:true` 挙動を変更",
+          "description": "`PermissionDenied` フックの `retry: true` が、要求した呼び出しのみを再実行するよう挙動を変更しました。"
+        },
+        {
+          "title": "プラグインマーケットプレイスの自動更新デフォルト化（2026‑11‑30 以降）",
+          "description": "将来のリリースで、`extraKnownMarketplaces` に含まれるプラグインマーケットプレイスがデフォルトで自動更新されます。オフにするにはエントリに `\"autoUpdate\": false` を設定してください。"
+        },
+        {
+          "title": "レジストリの管理設定での起動順序を変更",
+          "description": "Windows でレジストリの管理設定を 起動時にチェックするよう変更し、`HKLM` ポリシーが `managed-settings.json` を上回り、破損した値が起動を阻止しないようにしました。"
+        },
+        {
+          "title": "VSCode ログアウト時に取り消しページへの警告とリンクを追加",
+          "description": "[VSCode] ログアウト時に claude.ai ログインの取り消し要求が確認されない場合、警告と取り消しページへのリンクを表示するようにしました。"
+        },
+        {
+          "title": "大容量選択や添付テキスト送信前の通知と対処案を追加",
+          "description": "[VSCode] 非常に大きな選択範囲や添付テキストファイルを送信する前に通知を表示し、\"Prompt is too long\" ダイアログで対象部分と次の対処法を示すようにしました。"
+        },
+        {
+          "title": "ノートブックセルメニューに \"Add Cell to Chat\" を追加",
+          "description": "[VSCode] ノートブックセルメニューに \"Add Cell to Chat\" を追加し、セルとその出力またはエラーをチャットに添付できるようにしました。"
+        },
+        {
+          "title": "\"Fix with Claude Code\" をクイックフィックスに追加",
+          "description": "[VSCode] エラー・警告やテスト失敗時に \"Fix with Claude Code\" をクイックフィックスとして提供し、問題内容をチャットボックスに送ります。"
+        },
+        {
+          "title": "ソースコントロールで変更ファイル右クリックメニューに \"Add to Chat\" を追加",
+          "description": "[VSCode] ソースコントロールビューで変更されたファイルの右クリックメニューに \"Add to Chat\" を追加しました。"
+        },
+        {
+          "title": "マージコンフリクト解消メニューをエディタタイトルと Source Control に追加",
+          "description": "[VSCode] マージコンフリクトがあるファイルのエディタタイトルと Source Control の Merge Changes グループに \"Resolve Merge Conflicts\" を追加しました。"
+        },
+        {
+          "title": "VSCode の複数 UI バグを修正",
+          "description": "[VSCode] 再構成されたプロンプト下でのコード選択時の生タグ、Manual 表示フラッシュ、スラッシュメニューのハイライト行非表示、サインイン画像破損、Accept/Reject バー点滅などの多数の UI バグを修正しました。"
+        },
+        {
+          "title": "フォーク会話が元のプランファイルを上書きするバグを修正",
+          "description": "[VSCode] フォークした会話が元の会話のプランファイルを上書きしていた問題を修正し、コピーできない場合は警告を表示します。"
+        },
+        {
+          "title": "音声ディクテーションの接続状態通知を改善",
+          "description": "[VSCode] 音声ディクテーションが接続が閉じた、または開かずに認識できなかったときに \"no speech was recognized\" と表示されていたのを、接続が失われた、または接続できなかった旨に変更しました。"
+        },
+        {
+          "title": "サイド質問パネル閉鎖時の未送信質問ロスを修正",
+          "description": "[VSCode] サイド質問パネルが閉じた際に送信されていない質問が失われていた問題を修正しました。"
+        },
+        {
+          "title": "Escape キーでのセッション名変更後の不具合を修正",
+          "description": "[VSCode] Escape でセッション名を変更した後、Claude が停止したり、セッション履歴を閉じた後に Escape を押すと入力が進まなくなる問題を修正しました。"
+        },
+        {
+          "title": "タブ復元時の \"still connecting\" 表示バグを修正",
+          "description": "[VSCode] タブが履歴から復元された際、Rename、Mark as Unread、Add to Group が \"still connecting\" と表示していた問題を修正しました。"
+        },
+        {
+          "title": "広いテーブルや長いパスの切れ、エラー表示の不具合を修正",
+          "description": "[VSCode] 幅広テーブルや長いパスが切れる、長いエラーが閉じるボタンを隠す、Add MCP server フォームや Chrome ダイアログのエラーが見えない、プラグイン画像がエディタテーマを無視するなどの表示問題を修正しました。"
+        },
+        {
+          "title": "Rewind ダイアログとフォーカス遷移のバグを修正",
+          "description": "[VSCode] 後続プロンプトやメッセージボックスが Rewind コードダイアログを覆う、\"Never mind\" から \"Rewind\" へのフォーカス遷移が不適切になる問題を修正しました。"
+        },
+        {
+          "title": "コマンドメニューでのハイライト保持バグを修正",
+          "description": "[VSCode] フィルタ入力中に以前のマッチがハイライトされたままで Enter が誤った行を実行していた問題を修正しました。"
+        },
+        {
+          "title": "@ メニューの検索結果表示バグを修正",
+          "description": "[VSCode] @ メニューが最初の検索結果が返る前に \"No files found\" と表示したり、非常に大きなワークスペースで全ファイル検索できない場合に適切に通知するように修正しました。"
+        },
+        {
+          "title": "Escape キーでの各種確認ダイアログ停止バグを修正",
+          "description": "[VSCode] MCP、Hooks、Memory ダイアログ、サイド質問パネル、Bookmarks パネルの Remove/Delete 確認時に Escape が Claude を停止させていた問題を修正しました。"
+        },
+        {
+          "title": "Diff 表示での +/- 記号欠落バグを修正",
+          "description": "[VSCode] Diff 表示で + と − 記号が空白箱として表示されていた問題（anthropics/claude-code#73069）を修正しました。"
+        },
+        {
+          "title": "リサイズ後のチャット追従問題を修正",
+          "description": "[VSCode] パネルサイズ変更、非表示→再表示後にチャットが Claude の返信に追従しなくなる問題を修正しました。"
+        },
+        {
+          "title": "バイパス権限モードの再オープンバグを修正",
+          "description": "[VSCode] バイパス権限モードで残っていたチャットが設定でバイパス無効化された場合に Auto モードで再オープンしていた問題を修正しました。"
+        },
+        {
+          "title": "CSS コードブロックと Diff でのパネルフリーズを修正",
+          "description": "[VSCode] 特定の CSS コードブロックや Diff 表示時にチャットパネルがフリーズする問題を修正しました。"
+        },
+        {
+          "title": "API エラー後のコンテキスト使用指標消失バグを修正",
+          "description": "[VSCode] API エラー、\"Prompt is too long\"、スラッシュコマンド実行後にコンテキスト使用指標が消える問題を修正しました。"
+        },
+        {
+          "title": "/clear 後にキューに残っていたメッセージ消失バグを修正",
+          "description": "[VSCode] /clear のキュー処理中にその後のメッセージが失われていた問題を修正しました。"
+        },
+        {
+          "title": "Manage Plugins の検索ボックスロストとエラーメッセージ欠如を修正",
+          "description": "[VSCode] Manage Plugins が検索ボックスを失ったり、検索結果が無い場合にメッセージが表示されず、利用可能プラグインリストの読み込み失敗も通知されない問題を修正しました。"
+        },
+        {
+          "title": "カスタムエディタの提案変更が Accept/Reject なしでタブに残るバグを修正",
+          "description": "[VSCode] カスタムエディタでノートブックやファイルの提案変更が Accept または Reject が無い状態でタブに残り、回答後も閉じない問題を修正しました。"
+        },
+        {
+          "title": "Team/Enterprise 用の使用制限メッセージ誤表示を修正",
+          "description": "[VSCode] Team と Enterprise メンバーに対し、パネルから `/usage-credits` を実行できない旨の使用制限メッセージが表示されていた問題を修正しました。"
+        },
+        {
+          "title": "コマンドメニューの Tab でのメッセージ削除バグを修正",
+          "description": "[VSCode] \"/\" ボタンのメニューやオンボーディング提案で Tab キーやクリックで入力中のメッセージが消える問題を修正しました。"
+        },
+        {
+          "title": "リワインド中のコード編集継続バグを修正",
+          "description": "[VSCode] リワインドコード実行中に Claude がファイル編集を続けていた問題を修正しました。"
+        },
+        {
+          "title": "/tasks /copy /export /feedback /plan 後のテキスト消失バグを修正",
+          "description": "[VSCode] /tasks、/copy、/export、スキップされた /feedback、/plan 実行後にテキストが失われる問題を修正しました。"
+        },
+        {
+          "title": "質問カードの \"Other\" 入力漏れバグを修正",
+          "description": "[VSCode] 質問カードで Ctrl/Cmd+Enter したときに \"Other\" の入力が欠落したり、何も入力されていない時に \"Other\" が送信される問題を修正しました。"
+        },
+        {
+          "title": "ゲートウェイからツール呼び出し名なしで送信された会話のパネルエラーを修正",
+          "description": "[VSCode] ゲートウェイが名前の無いツール呼び出しを送信した会話で、パネルが \"Something went wrong\" と表示する問題を修正しました。"
+        },
+        {
+          "title": "シンボリックリンク経由フォルダでの未保存変更と上書きバグを修正",
+          "description": "[VSCode] シンボリックリンクで開いたフォルダで未保存変更が見逃され、次の保存で Claude の編集が上書きされていた問題を修正しました。"
+        },
+        {
+          "title": "@ メンションでのファイル添付漏れバグを修正",
+          "description": "[VSCode] @ メンションで Claude が `cd` でフォルダを変更した後に、何も添付されない、または同名の別ファイルが添付される問題を修正しました。"
+        },
+        {
+          "title": "矢印キー操作で古いプロンプトにテキストが置き換わるバグを修正",
+          "description": "[VSCode] 矢印キーで選択中に古いプロンプトがテキストに上書きされ、呼び戻しプロンプトへの編集が失われる問題を修正しました。"
+        },
+        {
+          "title": "権限プロンプト開いたままの @ メンションロストを修正",
+          "description": "[VSCode] 権限プロンプトが開いている状態で追加された @ メンションが失われていた問題を修正しました。"
+        },
+        {
+          "title": "ショートカットがダイアログ応答として扱われるバグを修正",
+          "description": "[VSCode] Ctrl+1、Alt+1、Ctrl+Space などのショートカットが開いているダイアログの応答として処理され、リワインド確認や git ブランチ切替が起こっていた問題を修正しました。"
+        },
+        {
+          "title": "パスやコードコメントで始まるプロンプト送信バグを修正",
+          "description": "[VSCode] ファイルパスやコードコメントで始まるプロンプトが選択コードなしで送信され、フォークやリワインドメニューが表示されない問題を修正しました。"
+        },
+        {
+          "title": "ワークスペース外ファイルリンクのエディタ関連付け無視バグを修正",
+          "description": "[VSCode] チャット内のファイルリンクがエディタの関連付けを無視し、ノートブック以外のワークスペースファイルが正しく開かない問題（anthropics/claude-code#81482）を修正しました。"
+        },
+        {
+          "title": "閉じたファイルタブの選択行が次メッセージに残るバグを修正",
+          "description": "[VSCode] ファイルタブを閉じても選択した行が次のメッセージに付随して送信される問題を修正しました。"
+        },
+        {
+          "title": "Shift+Tab で Plan モードへ移行時に Edit が自動開始するバグを修正",
+          "description": "[VSCode] Shift+Tab で Plan モードへ到達する際に Edit が自動的に開始されていた問題を修正しました。"
+        },
+        {
+          "title": "権限プロンプトで編集したコマンドの改行が失われるバグを修正",
+          "description": "[VSCode] 権限プロンプトで編集したコマンドが入力または貼り付けた改行を保持せずに実行されていた問題を修正しました。"
+        },
+        {
+          "title": "新規 Claude タブのメッセージボックスフォーカス欠如を修正",
+          "description": "[VSCode] 新しく開いた Claude タブでメッセージボックスがフォーカスされず、ターミナルやコマンドパレットから遅れてキーボードが取得され、入力がプロンプトとして送信されていた問題を修正しました。"
+        },
+        {
+          "title": "Alt+K のラインレンジ指定で全ファイル送信になるバグを修正",
+          "description": "[VSCode] Alt+K で `@app.ts#5-10` のようにラインレンジ指定した際、選択行ではなくファイル全体（または最初の 2,000 行）が送信されていた問題を修正しました。"
+        },
+        {
+          "title": "複数サブエージェントの Diff タブ表示順序バグを修正",
+          "description": "[VSCode] 複数のサブエージェントが承認待ちの場合に Diff タブが順序外に開き、同一ファイルへの後続編集が前の編集をキャンセルする問題を修正しました。"
+        },
+        {
+          "title": "/word 隣接テキストで Enter がメッセージ書き換えやメニュー実行になるバグを修正",
+          "description": "[VSCode] `/word`（例 `/api`）が他のテキストと隣接していると Enter がメッセージを書き換えたり、メニューアクションを実行したり、引数なしのスラッシュコマンドが送信される問題を修正しました。"
+        },
+        {
+          "title": "Electron アプリと拡張テストの起動失敗を修正",
+          "description": "[VSCode] Claude、フック、MCP サーバから Electron アプリや拡張テストが起動できない問題を修正し、VS Code を Node として走らせるラッパー・フック・サーバは `ELECTRON_RUN_AS_NODE=1` を設定する必要があります。"
+        },
+        {
+          "title": "提案編集の一部拒否時に Claude が認識しないバグを修正",
+          "description": "[VSCode] Diff ビューで提案編集の一部を拒否または変更した際に、その情報が Claude に伝わらず、承認後に誤った編集が適用される問題を修正しました。"
+        },
+        {
+          "title": "権限プロンプトで Escape が半入力送信になるバグを修正",
+          "description": "[VSCode] 権限プロンプトで Escape を押すと半分入力した指示が Claude に送信され、キャンセルされなかった問題を修正しました。"
+        },
+        {
+          "title": "Windows/Linux で Ctrl+J/Ctrl+O が VS Code のターミナルやファイルダイアログを開くバグを修正",
+          "description": "[VSCode] チャットで Ctrl+J と Ctrl+O が Windows と Linux で VS Code のターミナルまたは「Open File」ダイアログを開く問題を修正しました。"
+        },
+        {
+          "title": "@ メニューでのクイック Tab/Enter 時に誤ったファイルが挿入されるバグを修正",
+          "description": "[VSCode] @ メニューでクイック Tab または Enter を使用した際に、誤ったファイルが挿入されたり、@word で一致ファイルが無い場合に Enter がプロンプトを送信しない問題を修正しました。"
+        },
+        {
+          "title": "Claude タブが空白のまま残る・サイドバーがロード失敗するバグを修正",
+          "description": "[VSCode] 新規 Claude タブが空白のまま残り、タブを閉じても Claude 起動中にサイドバーがロードしない問題を修正しました。"
+        },
+        {
+          "title": "パネル内の高速二重クリックで余計な操作が走るバグを修正",
+          "description": "[VSCode] パネル内で素早く二回クリックすると、最初のクリック後に現れたボタンや行が誤って発動したり、コンテキスト使用サークルから二回目の圧縮が開始される問題を修正しました。"
+        },
+        {
+          "title": "空の settings.json でモデル切替が JSON エラーになるバグを修正",
+          "description": "[VSCode] settings.json が空または BOM で始まっていると \"Settings file is not valid JSON\" というエラーでモデル切替に失敗する問題を修正しました。"
+        },
+        {
+          "title": "長い会話のフォーク/リワインドでメモリ増大バグを修正",
+          "description": "[VSCode] 長時間の会話をフォークまたはリワインドするたびにメモリが増加し、ウィンドウをリロードしないと解放されない問題を修正しました。"
+        },
+        {
+          "title": "Focus ビューでプラン承認カードにコメントが表示されないバグを修正",
+          "description": "[VSCode] Focus ビューのプラン承認カードにプランコメントが表示されない問題を修正しました。"
+        },
+        {
+          "title": "行番号なしのファイルリンクでカーソルが先頭に移動するバグを修正",
+          "description": "[VSCode] 行番号が付いていないファイルリンクをクリックすると、開いているファイルのカーソルが行 1 に移動してしまう問題を修正しました。"
+        },
+        {
+          "title": "同一パネル内で別会話が権限・回答待ちのとき通知が欠如するバグを修正",
+          "description": "[VSCode] 同じパネル内で別の会話が権限要求や回答待ちになる際に通知が表示されない問題を修正しました。"
+        },
+        {
+          "title": "Claude Code 起動遅延時の Manage Plugins 読み込み失敗を回避",
+          "description": "[VSCode] Claude Code の起動が遅い、または失敗したときに Manage Plugins の読み込みが失敗し、起動をブロックするプラグインをオフにできない問題を修正しました。"
+        },
+        {
+          "title": "非 UTF-8 エンコーディングで提案 Diff が文字化けするバグを修正",
+          "description": "[VSCode] `files.encoding` が UTF-8 でない場合、提案 Diff が garbled な非 ASCII 文字列として保存されていた問題を修正しました。"
+        },
+        {
+          "title": "RTL 言語テキストでの保存時に右から左マークがエスケープされるバグを修正",
+          "description": "[VSCode] ヘブライ語、アラビア語、ペルシャ語テキスト行で、右から左マークがリテラル `\\u200F` エスケープとして保存されていた問題を修正しました。"
+        }
+      ]
+    }
+  ],
+  "translatedAt": "2026-11-24T06:52:05.889Z"
+}
