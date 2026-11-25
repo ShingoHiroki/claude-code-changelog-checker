@@ -1,0 +1,95 @@
+{
+  "version": "2.1.332",
+  "tagName": "v2.1.332",
+  "publishedAt": "2026-11-25T01:32:14Z",
+  "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332",
+  "counts": {
+    "破壊的変更": 0,
+    "新機能": 8,
+    "改善": 16,
+    "その他": 59,
+    "バグ修正": 67
+  },
+  "hasBreakingChanges": false,
+  "sections": [
+    {
+      "category": "新機能",
+      "items": [
+        {
+          "title": "MCP サーバーからのスキルを追加しました (ベータ)。`/` メニューでは `server:skill` と表示され、他のスキルは名前をそのまま保持します",
+          "description": ""
+        },
+        {
+          "title": "`PreSkillShellCommand` フックイベントを追加しました。このイベントはスキルやコマンドのインラインシェルコマンドのロード時に拒否できます。2.1.331 以前では、名前を指定した設定ファイルが起動時にダイアログを開きます",
+          "description": ""
+        },
+        {
+          "title": "他のセッションから保留されたメッセージのプロンプトに「Always deliver」を追加しました",
+          "description": ""
+        },
+        {
+          "title": "フラグが付いたメッセージが別モデルでセッション中の間、フッター行が表示され続けます。`/model` でモデルを選択すると消えます",
+          "description": ""
+        },
+        {
+          "title": "OpenTelemetry の `assistant_response` イベントを追加しました。Claude が SendUserMessage または Cowork のメッセージツール経由でテキストを送信したとき、レスポンスロギングがオンの場合に記録されます",
+          "description": ""
+        },
+        {
+          "title": "VS Code と Desktop の Code タブで、セッションの一部が保存できなかった場合に警告を表示し、`/compact` で保存する方法を案内します",
+          "description": ""
+        },
+        {
+          "title": "VS Code と Desktop の Codeタブで、再開したセッションの過去メッセージが読み込まれなかったことを通知します（ターミナルにはすでに表示されています）",
+          "description": ""
+        },
+        {
+          "title": "サイバーベリフィケーションプログラムのアクセスティアを起動ヘッダーに追加しました。モデル名の横に表示され、該当モデルにティアが適用され、claude.ai アカウントでサインインしている場合に表示されます",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "改善",
+      "items": [
+        {
+          "title": "Windows で `claude plugin marketplace add` を改善し、ウイルススキャナなど別プログラムがダウンロードファイルを一時的にロックした場合に待機して再試行するようにしました",
+          "description": ""
+        },
+        {
+          "title": "Computer Use のセットアップを改善し、Screen Recording 権限のプロンプト後に Claude Code が再起動され、チャットが再開できるようにしました",
+          "description": ""
+        },
+        {
+          "title": "Computer Use が Claude に使用されるまでのコンテキスト取得量を削減しました",
+          "description": ""
+        },
+        {
+          "title": "プロキシやゲートウェイが圧縮レスポンスを切断・破損した際のエラーを改善し、ターンが生の \"ZlibError fetching\" テキストではなく平易な文で終了するようにしました",
+          "description": ""
+        },
+        {
+          "title": "`/context` を改善し、フルスクリーンでの出力を短くしました。短いウィンドウでスクロールしにくくなり、凡例は単位名を一度だけ表示します",
+          "description": ""
+        },
+        {
+          "title": "多数の最近のセッションがあるマシンで、`/usage` のピークメモリ使用量と速度を改善しました",
+          "description": ""
+        },
+        {
+          "title": "`/permissions` を改善し、次回起動時にスキップされるルール（例: ツール名なしの `rm -rf`）を拒否し、その理由を表示します",
+          "description": ""
+        },
+        {
+          "title": "Code Mode でセッションを再開する際に、Claude に対して以前のスクリプト変数が失われていることを事前に通知するよう改善しました",
+          "description": ""
+        },
+        {
+          "title": "Code Mode の Claude を改善し、作業",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "translatedAt": "2026-11-25T05:19:14.936Z"
+}
