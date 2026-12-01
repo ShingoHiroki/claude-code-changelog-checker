@@ -1,0 +1,388 @@
+{
+  "version": "2.1.333",
+  "tagName": "v2.1.333",
+  "publishedAt": "2026-11-30T22:30:49Z",
+  "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+  "counts": {
+    "破壊的変更": 0,
+    "新機能": 45,
+    "改善": 20,
+    "その他": 105,
+    "バグ修正": 98
+  },
+  "hasBreakingChanges": false,
+  "sections": [
+    {
+      "category": "新機能",
+      "items": [
+        {
+          "title": "REVIEW.md サポート追加",
+          "description": "`/code-review` がローカルレビュー時にリポジトリのデフォルトブランチのルート REVIEW.md を参照するようになりました。"
+        },
+        {
+          "title": "ワークフローエージェント停止機能追加",
+          "description": "Claude がワークフロー内の1つのエージェントだけを停止でき、他は継続して動作します。"
+        },
+        {
+          "title": "PowerShell パーサー競合回避フラグ追加",
+          "description": "`CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1` を設定すると、遅い PowerShell パーサーが再試行開始前に停止し、重複実行を防止します。"
+        },
+        {
+          "title": "保留メッセージ期限切れ通知追加",
+          "description": "別セッションから保留中のメッセージが期限切れで未回答の場合に通知が表示されます。"
+        },
+        {
+          "title": "`Runs` リスト表示機能追加",
+          "description": "`claude plugin validate` がコマンドやサーバーの名前を含む `Runs` リストを出力します。"
+        },
+        {
+          "title": "組み込みプラグインタブ追加",
+          "description": "`/plugin` に組み込みプラグインをグループ別に名前だけで一覧表示し、組織設定でロックされたものをオン/オフ表示します。"
+        },
+        {
+          "title": "OpenTelemetry 送信機能追加",
+          "description": "任意の mod が `claude_code.plugin_event` として自分のレコードを OpenTelemetry コレクタに送信できるようになりました。"
+        },
+        {
+          "title": "mod 登録名表示強化",
+          "description": "`claude plugin validate --json` が mod が登録する名前を表示し、他名を登録する可能性がある呼び出しにはマークを付けます。"
+        },
+        {
+          "title": "`consent` フラグ追加",
+          "description": "`$.prompt.submit` と `next.origin.isByPerson` に `consent` が追加され、プレスやコマンド入力に対する回答を自分が開始したターンとしてカウントします。"
+        },
+        {
+          "title": "`wait: false` オプション追加",
+          "description": "`$.prompt.submit` に `wait: false` を指定すると、プロンプトが次のステップで実行され、ターン終了を待ちません。"
+        },
+        {
+          "title": "CommandRow 追加",
+          "description": "mod がコマンドのスラッシュメニューラベルを描画できる `CommandRow` が導入されました。"
+        },
+        {
+          "title": "`session.end` イベント拡張",
+          "description": "Claude Code が再起動した際や mod のプラグインがオフ・アンインストールされたときに `unload` 理由で `session.end` が送出されます。"
+        },
+        {
+          "title": "`lasts: \"transcript\"` 追加",
+          "description": "`$.state.set` に `lasts: \"transcript\"` を設定すると、mod の値が再開・分岐・巻き戻し後も保持され、コンパクション後も生き残ります。"
+        },
+        {
+          "title": "行描画フック追加",
+          "description": "mod が名前付けした行の描画時にターミナルが `ui.render` を発火し、mod が描画しない領域に薄暗いテキスト行を表示します。"
+        },
+        {
+          "title": "行名とデータ属性追加",
+          "description": "`$.session.append` で `name` と `data` を指定でき、`$.session.messages({ name })` で取得可能です。内容なしの名前だけの行もサポートします。"
+        },
+        {
+          "title": "`$.ui.render` 追加",
+          "description": "mod が描画コンポーネントを提供し、他の mod がそれをラップ、再スタイリング、置換できます。"
+        },
+        {
+          "title": "`$.process` にオプション追加",
+          "description": "`terminal` と `sandbox` オプションが `$.process` に追加され、mod がそれらの環境でプロセスを実行できます。"
+        },
+        {
+          "title": "ストリーミング HTTP 追加",
+          "description": "`$.http.stream` により mod がレスポンスボディを逐次取得でき、`$.http.fetch` では `{ base64 }` リクエストボディ、`timeoutMs`（最大10分）と `redirect: \"manual\"` が使用可能です。"
+        },
+        {
+          "title": "`dispose()` メソッド追加",
+          "description": "`$.command.register`、`$.tool.register`、`$.agent.register` の戻り値に `dispose()` が実装され、登録解除が可能になりました。"
+        },
+        {
+          "title": "別セッション読み取り機能追加",
+          "description": "`$.session.messages({ id })` でプロジェクト内の別保存セッションの行を取得でき、ターミナルセッションの mod が利用可能です。"
+        },
+        {
+          "title": "コンパクション後行取得機能追加",
+          "description": "`$.session.messages({ id })` が現在セッションの最後のコンパクション以降の行をハンドル付きで取得できます。"
+        },
+        {
+          "title": "Ask レンダーサイト追加",
+          "description": "mod がツールの許可プロンプト上に説明を描画でき、`AskUserQuestion` のレンダープロップに `tool_use_id` が含まれます。"
+        },
+        {
+          "title": "`$.session.load` 追加",
+          "description": "mod が会話を再開、クリア、分岐、巻き戻しできる API が `$.session.load` として提供されます。"
+        },
+        {
+          "title": "`session.load` イベント追加",
+          "description": "`/resume`、`/clear`、`/branch`、`/rewind` が発生した際に mod が veto できる `session.load` イベントが送出され、`*` や `session.*` フックで受信可能です。"
+        },
+        {
+          "title": "`session.state` イベント追加",
+          "description": "mod が `busy`、`waiting`、`idle` の状態を取得でき、`$.session.info()` の `state` にも反映されます。"
+        },
+        {
+          "title": "ボタンホットキー拡張",
+          "description": "モッドボタンのホットキーに `/` や `?` などの句読点が使用可能になりました。"
+        },
+        {
+          "title": "`ui.key` イベント追加",
+          "description": "ターミナルでキー入力をフックでき、プロンプト、ペイン、またはプロンプト上でキーを受け渡し、編集や移動アクションに置き換えることができます。"
+        },
+        {
+          "title": "ファイル比較設定機能追加",
+          "description": "`$.fs.stat` が `version` を返し、`$.fs.write` と `$.fs.remove` が `ifVersion` を受け取ってバージョン一致時のみ変更します。"
+        },
+        {
+          "title": "ファイル操作 API 追加",
+          "description": "mod 用に `$.fs.remove`、`$.fs.rename`、`$.fs.copy` とバイト単位書き込みをサポートする `$.fs.write` が追加されました。"
+        },
+        {
+          "title": "ストア比較設定機能追加",
+          "description": "`$.store` でキーのバージョン取得後、`set` や `delete` に `ifVersion` を指定し、バージョンが一致する場合のみ操作できます。"
+        },
+        {
+          "title": "ツール属性追加",
+          "description": "`$.tool.register` で登録するツールに、読み取り専用、同時安全、破壊的、コード実行、検索ヒント、使用タイミング文、表示タイトルといった属性を設定可能です。"
+        },
+        {
+          "title": "ツール実行回答拡張",
+          "description": "`tool.run` の回答に `content` と `isEnd` が追加され、テキスト・画像ブロックを返せ、ターン終了も指示できます。"
+        },
+        {
+          "title": "Placeholder レンダーサイト追加",
+          "description": "空プロンプトの薄暗い例示行を mod が設定でき、`/plugin` の「Example prompts」スイッチで「Try …」例示をオフにできます。"
+        },
+        {
+          "title": "プロンプトキャッシュ情報追加",
+          "description": "`$.session.usage()` と `session.measure` に `promptCache` が追加され、キャッシュが温かいか、期限切れ時期、最後にミスした理由が取得できます。"
+        },
+        {
+          "title": "ストリーミングモデル API 追加",
+          "description": "`$.model.stream` により mod がモデルの補完を逐次取得できます。"
+        },
+        {
+          "title": "スキーマ・思考オプション追加",
+          "description": "`$.model.complete` に `schema` と `thinking` が追加され、JSON 応答や拡張思考が可能になり、結果に回答モデル名が付与されます。"
+        },
+        {
+          "title": "`$.session.waitUntil` 追加",
+          "description": "mod が登録した作業を完了させるため、`claude -p` や SDK 実行時に最大30秒間終了まで待機します。"
+        },
+        {
+          "title": "`next.origin` 拡張",
+          "description": "mod の `$` 呼び出しに `pluginId` と適用時の `isOfficial` が追加され、テストで正確に比較できるようになりました。"
+        },
+        {
+          "title": "エンジンプラグイン読み取り専用状態追加1",
+          "description": "`plugin: \"engine\"` 配下の読み取り専用 `$.state` に、権限モード・ルール、MCP サーバー、ターミナルフォーカスが含まれます。"
+        },
+        {
+          "title": "エンジンプラグイン読み取り専用状態追加2",
+          "description": "`plugin: \"engine\"` 配下でロードされたプラグインの一覧が読み取り専用 `$.state` に含まれます。"
+        },
+        {
+          "title": "UI トーストオプション追加",
+          "description": "`$.ui.toast` に `place`、`key`、`priority` が追加され、通知バーの行を保持、置換、削除できます。"
+        },
+        {
+          "title": "UI オープン待機オプション追加",
+          "description": "`$.ui.open` に `wait` が追加され、ペインが閉じるまで呼び出しが解決し、`$.ui.close` の `value` が返ります。"
+        },
+        {
+          "title": "モッド提供名詞のストリーミングメソッド追加",
+          "description": "モッドが提供する名詞に対して `async function*` 形式のストリームを書け、第二パラメータが `{ signal }` を受け取ります。"
+        },
+        {
+          "title": "イベントにエージェント・ツール ID 追加",
+          "description": "mod 名詞のイベントで `next.origin` に `agentId` と `tool_use_id` が含まれ、フックがどのサブエージェントまたはツール呼び出しか判別できます。"
+        },
+        {
+          "title": "`Used by` 行追加",
+          "description": "`/plugin` に `Used by` 行が表示され、そのプラグインを呼び出す mod が一覧で確認できます。"
+        }
+      ]
+    },
+    {
+      "category": "改善",
+      "items": [
+        {
+          "title": "Bash diff 待機時間改善",
+          "description": "非常に大きな git リポジトリで Bash コマンドが diff 待機に失敗した場合、8 回の失敗後に同セッションでの再試行を中止します。"
+        },
+        {
+          "title": "macOS サンドボックスエラー改善",
+          "description": "`sandbox_apply: Operation not permitted` エラー時に原因として「別のサンドボックス」を示すようになりました。"
+        },
+        {
+          "title": "メモリ使用量改善",
+          "description": "ターミナルセッション、mod 読み込み時、そして多数の最近セッションがあるマシンの `/usage` におけるメモリ使用量が削減されました。"
+        },
+        {
+          "title": "長い diff の表示改善",
+          "description": "スクリーンリーダーモードや構文ハイライトオフ時の非常に長い diff 表示がフリーズや大量メモリ使用を起こさないよう最適化しました。"
+        },
+        {
+          "title": "ツール呼び出し時の入力応答性改善",
+          "description": "フックが多数設定された長時間セッションで、ツール呼び出し中の入力応答性が向上しました。"
+        },
+        {
+          "title": "バックグラウンドセッション起動失敗情報改善",
+          "description": "macOS と Linux でバックグラウンドセッション開始エラーが `daemon.log` に詳細表示され、macOS のフォルダー拒否は「プライバシーとセキュリティ」への案内を含みます。"
+        },
+        {
+          "title": "キー応答速度改善",
+          "description": "遅いディスク上で多数ファイルを書き込む Bash コマンドの権限チェック中でも、Esc、Ctrl+C などのキー応答が高速化され、auto モードでも同様です。"
+        },
+        {
+          "title": "ファイル差分計算速度改善",
+          "description": "大規模な書き換えにおいてファイル差分計算が大幅に速くなりました。"
+        },
+        {
+          "title": "画像サイズ拒否時のリカバリ改善",
+          "description": "API がサイズ不適合画像を拒否した際、該当画像だけが除外され、以降のターンでも除外状態が保持されます。"
+        },
+        {
+          "title": "Artifact ツールアップロードサイズ拡大",
+          "description": "Artifact ツールのアセットアップロード上限が 20 MiB から 32 MiB に増加しました。"
+        },
+        {
+          "title": "Bedrock モデル識別子エラー改善",
+          "description": "`model identifier is invalid` エラーで、リージョン接頭辞 (例 `eu.`) が確認できない場合に原因と対処法が示されます。"
+        },
+        {
+          "title": "プラグインバリデーションの名前表示改善",
+          "description": "`claude plugin validate` が mod の `$.command.register`、`$.tool.register`、`$.agent.register` 呼び出しで登録した名前を一覧表示します。"
+        },
+        {
+          "title": "/diff のファイル添付通知改善",
+          "description": "`/diff` の Ask ボタンがファイルを添付できない場合にその旨が表示されます。"
+        },
+        {
+          "title": "マッチしないフックのパフォーマンス改善1",
+          "description": "ロードされた mod で、マッチしないフックは呼び出しや行、リクエストに対して無駄な遅延を発生させなくなりました。"
+        },
+        {
+          "title": "マッチしないフックのパフォーマンス改善2",
+          "description": "マッチしない `prompt.edit` や `prompt.autocomplete` フックがキー入力処理を遅くしなくなりました。"
+        },
+        {
+          "title": "mod の起動速度改善",
+          "description": "mod の起動が開始時および `claude plugin validate` 時に速くなりました。"
+        },
+        {
+          "title": "ツール呼び出しマッチャの型チェック速度改善",
+          "description": "多くの `tool.call` マッチャを持つ mod の型チェックが `claude plugin validate` とエディタで高速化されました。"
+        },
+        {
+          "title": "`ui.key` フックの Enter 競合警告改善",
+          "description": "`claude plugin validate` がプロンプトボックスで Enter を取得する可能性のある `ui.key` フックを持つ mod をリストアップします。"
+        },
+        {
+          "title": "`$.session.authorize()` の保持改善",
+          "description": "保存された claude.ai サインインハンドルがサインイン更新後も有効に保たれます。"
+        },
+        {
+          "title": "`ui.offer` のオファー取り消し改善",
+          "description": "mod が「Your issue has been closed」通知を拒否できるようになりました。"
+        }
+      ]
+    },
+    {
+      "category": "その他",
+      "items": [
+        {
+          "title": "Gateway エラーディテール追加",
+          "description": "ユーザーの支出上限に達した際、429 エラーに `error.details.error_code: spend_limit_reached` が含まれます。"
+        },
+        {
+          "title": "Self‑hosted ランナー再開通知追加",
+          "description": "新しい Claude Code プロセスで再開したサブエージェントに対し、以前の未プッシュ変更が失われる可能性がある旨の一度きりの通知が表示されます。"
+        },
+        {
+          "title": "Windows のアイドルセッション CPU 使用率修正",
+          "description": "監視フォルダーが削除されたときに、アイドルセッションが CPU コアをフルに使用し続ける問題を修正しました。"
+        },
+        {
+          "title": "Windows のネットワークドライブツール呼び出し修正",
+          "description": "一部のネットワーク・仮想ドライブのルートでツール呼び出しが拒否される問題を修正しました。"
+        },
+        {
+          "title": "Remote Control の高 CPU 使用率修正",
+          "description": "資格情報が頻繁にリジェクトされるイベントストリームでの CPU 使用率上昇と、別デバイスからの Stop が再接続後に二度適用される問題を修正しました。"
+        },
+        {
+          "title": "Windows のデスクトップ起動ウィンドウ表示修正",
+          "description": "`/desktop` と `claude --desktop` が時折 Claude Desktop をウィンドウ非表示で起動する問題を修正しました。"
+        },
+        {
+          "title": "Self‑hosted ランナー git 操作トークン修正",
+          "description": "長時間実行プロセスでの `git fetch`、`git push` がセッショントークン更新後に失敗する問題を修正。トークンファイルのフォルダーをラップし、コピーや単一ファイルマウントを避けます。"
+        },
+        {
+          "title": "Windows の PowerShell 待機時間改善",
+          "description": "遅いマシンでの PowerShell コマンド実行前待機時間と、Git Bash 下でのコマンドフック開始速度を改善しました。"
+        },
+        {
+          "title": "Windows の画像貼り付け速度改善",
+          "description": "画像貼り付けのスピードが向上しました。"
+        },
+        {
+          "title": "Windows の Git プラグインマーケットプレイス改善",
+          "description": "他プログラムがダウンロード済みファイルを使用中でも再試行できるよう、git プラグインマーケットプレイスの追加・更新が改善されました。"
+        },
+        {
+          "title": "SDK セッションのクリーンアップ変更",
+          "description": "ホストが終了しサブエージェントが無い場合、バックグラウンドコマンド・モニタ・ウェイクアップが終了します。`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` で無効化可能で、`stream-json` が `keep_alive` 行を追加します。"
+        },
+        {
+          "title": "`--allowedTools` と `--tools` のリスト指定変更",
+          "description": "複数値で与えたリストで起動が止まらないよう、1 つの値にまとめて指定してください（例 `--allowedTools \"Read,Edit,Write\"`）。"
+        },
+        {
+          "title": "コンパクションのファイル添付処理変更",
+          "description": "アップロードされたファイル、ダウンロード、保存されたツール結果が再添付されなくなり、必要時に再度読み取れるようになりました。"
+        },
+        {
+          "title": "Code Mode のトレーシング対応拡大",
+          "description": "OpenTelemetry トレーシングが有効なセッションでも Code Mode が利用可能になり、コードが行う各ツール呼び出しに個別のスパンが生成されます。"
+        },
+        {
+          "title": "Team/Enterprise のオンボーディング変更",
+          "description": "`/team-onboarding` が claude.ai ログイン中のセッションでのみチーム共有を提供するよう変更しました。"
+        },
+        {
+          "title": "You should know プラグインの繰り返し改善",
+          "description": "以前のセッションのトピックが別表現で再提示されるようになり、完全に同一の繰り返しは除外されます。"
+        },
+        {
+          "title": "Self‑hosted ランナーの SessionEnd フック変更",
+          "description": "Linux ホストで時間制限を超えた `SessionEnd` フックがバックグラウンドプログラムも終了させるようになり、時間内に終了するか post‑session フックを使用してください。"
+        },
+        {
+          "title": "macOS の検索対象除外変更",
+          "description": "Claude の `find` と `grep`、Desktop アプリの Code タブの Grep と Glob が `~/Library/Containers` と `~/Library/Group Containers` を検索対象から除外します。"
+        },
+        {
+          "title": "WSL の claude mcp コマンド変更",
+          "description": "`claude mcp add-from-claude-desktop` が Windows パスらしき値や未定義変数を持つサーバーをスキップし、インポート元設定ファイル名を表示します。"
+        },
+        {
+          "title": "ターミナルプログレスバー表示変更",
+          "description": "タブのビジー状態、`/radio`、スピナーヒント、タブタイトルのビジーマークが組み込みプラグインに連動し、`/plugin` で個別にオフにできます。"
+        },
+        {
+          "title": "ステッカー・ラジオ・スピナーヒント変更",
+          "description": "`/stickers`、`/radio`、スピナーヒント・例示プロンプト・タブタイトルマークは組み込みプラグインの実行が必要になり、`spinnerTipsOverride` と `spinnerVerbs` は引き続き表示されます。"
+        },
+        {
+          "title": "組み込みプラグイン無効時メッセージ変更",
+          "description": "組み込みプラグインがオフまたは未実行の場合、コマンドメッセージにプラグイン名が表示され、`/plugin` がその一覧を示します。"
+        },
+        {
+          "title": "`/compact` 出力変更",
+          "description": "`/compact` が `session.append` に到達するまでの出力を変更し、ドア `compaction` が一致する mod の `/compact` 出力マッチが破壊されます。"
+        },
+        {
+          "title": "`prompt.attachment` フックの再利用改善",
+          "description": "再開時にフックが添付ファイルの書き換えや除外を再度尋ねずに再利用されるようになり、新しい mod がフックを追加しない限り同じ添付が保持されます。"
+        }
+      ]
+    }
+  ],
+  "translatedAt": "2026-12-01T11:38:02.291Z"
+}
