@@ -1,0 +1,364 @@
+{
+  "version": "2.1.334",
+  "tagName": "v2.1.334",
+  "publishedAt": "2026-12-01T22:12:28Z",
+  "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+  "counts": {
+    "破壊的変更": 0,
+    "新機能": 5,
+    "改善": 4,
+    "その他": 161,
+    "バグ修正": 113
+  },
+  "hasBreakingChanges": false,
+  "sections": [
+    {
+      "category": "新機能",
+      "items": [
+        {
+          "title": "モデル一覧に検索ボックスを追加",
+          "description": "モデルが25件以上ある場合、`/model` に検索ボックスを追加し、名前とモデルIDで一致させ、↓キーで`s` と番号キーで選択できるようにした (anthropics/claude-code#99239, #107237)。"
+        },
+        {
+          "title": "設定画面に自動圧縮行を追加",
+          "description": "`/config` に自動圧縮ウィンドウ行を追加し、`/autocompact` が設定するサイズを表示・変更できるようにした。"
+        },
+        {
+          "title": "フルスクリーンモードでペインを占有",
+          "description": "`placement: \"full\"` と `Client` の `autoFocus` を追加し、モジュールのペインがフルスクリーンモードで端末全体を埋め、Esc で抜け、`Client` が最初からキーを取得できるようにした。"
+        },
+        {
+          "title": "モデル料金に新キャッシュキーを追加",
+          "description": "`modelPricing` に `cacheWrite5m`, `cacheWrite1h`, Haiku 5.5 用 `longPrompt` を、ゲートウェイの `pricing.overrides` に `cache_write_5m`, `cache_write_1h`, `long_prompt` を追加。既存キーは引き続き使用可能。"
+        },
+        {
+          "title": "フォルダー単位の REVIEW.md をサポート",
+          "description": "`/code-review` がフォルダー単位の `REVIEW.md` を認識し、ローカルレビューでもコミット変更上位のフォルダーにある `REVIEW.md` を参照できるようにした。"
+        }
+      ]
+    },
+    {
+      "category": "改善",
+      "items": [
+        {
+          "title": "Claude アプリゲートウェイのログを改善",
+          "description": "Postgres や上流がダウンしている場合の警告を減らし、クライアントが返信開始前に切断したときは警告なし、拒否されたリクエストの監査行にモデル情報を記録するようにした。"
+        },
+        {
+          "title": "アカウントメールチェックを強化",
+          "description": "git のメールアドレスをクライアントの ID として拒否し、API キー、Bedrock、Google Cloud の Agent Platform でも動作。Privacy プラグインを無効にするとチェックを停止できる。"
+        },
+        {
+          "title": "MCP サーバーのプレースホルダー警告",
+          "description": "管理された MCP サーバーが `${...}` プレースホルダーを保持していると起動時に警告を出し、Claude Code がそのまま送信しないようにした。"
+        },
+        {
+          "title": "GitHub イベント追加の信頼性向上",
+          "description": "クラウドスケジュールタスクに GitHub イベントを追加する際、Claude がリクエストのフィールドとイベントを正しく認識できるようになり、失敗が減少した。"
+        }
+      ]
+    },
+    {
+      "category": "その他",
+      "items": [
+        {
+          "title": "Arm コンピュータで /desktop と claude --desktop を追加",
+          "description": "Windows の Arm デバイス向けに `/desktop` エンドポイントと `claude --desktop` コマンドを追加した。"
+        },
+        {
+          "title": "オーケストレータにヘルスホストオプションを追加",
+          "description": "Self‑hosted runner のオーケストレータに `--health-host 127.0.0.1` を追加し、ヘルスチェックとメトリクスページをローカルホストで提供できるようにした。"
+        },
+        {
+          "title": "ゲートウェイ設定チェックコマンドを追加",
+          "description": "`claude gateway --config <file> --check config` により、起動せずに設定ファイルの検証が可能になり、起動時に管理ポリシーの不備を Postgres 接続前に報告するようにした。"
+        },
+        {
+          "title": "macOS の git 証明書チェックを修正",
+          "description": "サンドボックス化されたコマンドで、キーチェーンや `NODE_EXTRA_CA_CERTS` 経由で信頼された社内 CA がある場合の `git` の証明書検証失敗を修正した。"
+        },
+        {
+          "title": "ランナーとオーケストレータのハングアップを修正",
+          "description": "Self‑hosted runner/オーケストレータが終了しない呼び出しで永久ハングする問題と、停止済みランナーが残り続ける問題を修正。デフォルトで各呼び出しは 60 秒でタイムアウトするようになった。"
+        },
+        {
+          "title": "リモートコントロールの自動復帰バグを修正",
+          "description": "`/config` でオフにした後にサインイン失敗が表示されても、リモートコントロールが自動的に再度オンになる問題を修正した。"
+        },
+        {
+          "title": "Windows のプラグインマーケットプレイス更新失敗を修正",
+          "description": "別プログラムが一時的にファイルを保持していた際に、公式プラグインマーケットプレイスの更新が失敗する問題を修正した。"
+        },
+        {
+          "title": "自動圧縮のデフォルト設定を変更",
+          "description": "ほとんどの 1M モデルで自動圧縮のモデル別自動設定を約 400KB に変更し、`-p` オプションと SDK 実行にも適用（サードパーティープロバイダーまたはテレメトリオフ時も対象）。"
+        },
+        {
+          "title": "Grep の除外ファイル適用を緩和",
+          "description": "一部のセッションで除外ファイルの適用を減らし、以前隠れていたファイルを表示できるようにした。"
+        },
+        {
+          "title": "PostToolUse フックのエラーハンドリングを変更",
+          "description": "ツールがリライトできない場合、Claude にエラーが伝わり、ツール自身の出力形状を返すことでリライトを保持できるようにした。"
+        },
+        {
+          "title": "--system-prompt のキャッシュ境界を変更",
+          "description": "Bedrock、Agent Platform、Foundry、ゲートウェイ、実験ベータオフ時に `__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__` 行を追加し、上部テキストに独自のキャッシュブレークポイントを設定した。"
+        },
+        {
+          "title": "アンケートのセッション文字起こし共有質問を変更",
+          "description": "「はい」回答が `y` キーその後 Tab キーで入力できるように変更した。"
+        },
+        {
+          "title": "/design-sync のエラーメッセージを改善",
+          "description": "セッションがデザインシステムを Claude に公開できない理由を表示し、テレメトリオフ時にも公開できる旨を明記した。"
+        },
+        {
+          "title": "VSCode: Diff リンクを追加",
+          "description": "セッション一覧から開いたチャットで、編集・書き込み権限カードに「Open diff」リンクを追加（新しい外観を除く）。"
+        },
+        {
+          "title": "VSCode: キュー中メッセージの操作を追加",
+          "description": "新しい外観でキュー中メッセージに対し、Remove、Edit、Send ができるようにした。"
+        },
+        {
+          "title": "VSCode: サーバーエラー時の再試行ボタンを追加",
+          "description": "新しい外観でサーバーエラー、過負荷、接続喪失で失敗した返信下に「Try again」ボタンを表示した。"
+        },
+        {
+          "title": "VSCode: 引用・サイド質問ボタンを追加",
+          "description": "返信内で選択したテキストに対し、右クリックメニューとコマンドパレットに Quote と Side question のボタンを追加（新しい外観）。"
+        },
+        {
+          "title": "VSCode: 会話下部へジャンプするボタンを追加",
+          "description": "新しい外観でスクロールアップした際に、会話底部へ戻るボタンを追加した。"
+        },
+        {
+          "title": "VSCode: 変更行数とセッション変更レビューコマンドを追加",
+          "description": "チャットヘッダーに変更行数を表示し、\"Review Session Changes\" コマンドでセッション中に Claude が編集したファイルを 1 つの diff タブで開けるようにした。"
+        },
+        {
+          "title": "VSCode: Mermaid 図の表示機能を追加",
+          "description": "新しい外観で Claude の返信に Mermaid 図を埋め込み、\"Show source\" でテキストを表示し、エディタタブで開くボタンを追加した。"
+        },
+        {
+          "title": "VSCode: スケジュールタスクラウンドの情報ボックスを追加",
+          "description": "新しい外観で各スケジュールタスクラウンドの開始時に、時間とプロンプトを示すボックスを表示した。"
+        },
+        {
+          "title": "VSCode: 新しい外観の無効化オプションを追加",
+          "description": "コマンドメニューに \"Turn off new look…\" を追加し、ユーザーが新しい外観をオフにできるようにした。"
+        },
+        {
+          "title": "VSCode: 許可プロンプトのキーボードショートカットを追加",
+          "description": "新しい外観でクリックが必要な \"allow more\" の回答に、macOS は Cmd+Shift+Enter、Windows は Ctrl+Shift+Enter で対応し、VoiceOver への通知を早めた。"
+        },
+        {
+          "title": "VSCode: ファイル書き込み中ステータス行を追加",
+          "description": "新しい外観で Claude がファイルを書き込み中、編集中、コマンド実行中の場合にその行を表示するようにした。"
+        },
+        {
+          "title": "VSCode: セッション履歴ボタンにインジケータを追加",
+          "description": "新しい外観のセッション履歴ボタンに点を表示し、離れたセッションが入力待ちの場合は \"Needs input\" ラベルを付けた。"
+        },
+        {
+          "title": "VSCode: サインイン画面のちらつきバグを修正",
+          "description": "設定変更後に作業中のサインイン上にサインイン画面が一瞬表示される問題を修正した。"
+        },
+        {
+          "title": "VSCode: 新しい外観のレイアウト不具合を修正",
+          "description": "プラグインバーや画像が短いパネル・広いタブで切れたり、チャットがプラグイン行の下にジャンプしたり、長いチャットが空白に見える問題を修正した。"
+        },
+        {
+          "title": "VSCode: Diff タブがチャット上に開く問題を修正",
+          "description": "提案された編集の Diff タブがエディタタブのチャット上に重なる問題を修正した。"
+        },
+        {
+          "title": "VSCode: セッション名の自動タイトル置換バグを修正",
+          "description": "セッション一覧で名前を変更中に、Claude が自動的にタイトルを上書きしてしまう問題を修正した。"
+        },
+        {
+          "title": "VSCode: エージェントのトランスクリプト表示バグを修正",
+          "description": "Auto モードでサブエージェントのレポート周辺に Claude 用テキストが混入して表示される問題を修正した。"
+        },
+        {
+          "title": "VSCode: プラグイン描画のフォーカス・クリック問題を修正",
+          "description": "描画のリンクがキーボードフォーカスを失い、再描画毎にクリックが必要になる問題と、`/compact` 出力やキャンセルされた圧縮で描画が表示されない問題を修正した。"
+        },
+        {
+          "title": "VSCode: キュー中メッセージのステータス表示を修正",
+          "description": "プラグインの質問待ちで送信済みと見えるメッセージが、実際はキュー中として表示され、編集・削除ができるようにした。"
+        },
+        {
+          "title": "VSCode: 背景ヘルパープロセスのメトリクス計上を修正",
+          "description": "拡張機能のバックグラウンドヘルパープロセスが `claude_code.session.count` メトリクスや管理者の使用分析にセッションとしてカウントされていた問題を修正した。"
+        },
+        {
+          "title": "VSCode: 端末での画面読み上げモードを修正",
+          "description": "\"Open Claude in Terminal\" で更新された利用規約表示時にスクリーンリーダーモードが欠落していた問題と、新しい外観のバナー区切り点でスクリーンリーダーが停止する問題を修正した。"
+        },
+        {
+          "title": "VSCode: プロンプト編集と再試行のバグを修正",
+          "description": "一時停止中の応答で \"Edit prompt and retry\" を実行すると、メッセージボックスのテキストが置き換わってしまう問題を修正した。"
+        },
+        {
+          "title": "VSCode: 複数ウィンドウでの提案変更受諾が機能しない問題を修正",
+          "description": "コマンドパレットから Accept/Reject Proposed Changes を実行しても何も起きなかった問題を、複数ウィンドウ環境でも動作するように修正した。"
+        },
+        {
+          "title": "VSCode: フォーク／リワインド後の `<pasted_content>` タグ表示を修正",
+          "description": "セッションをフォークまたはリワインドした際、プロンプト内に生の `<pasted_content>` タグが残って表示される問題を修正した。"
+        },
+        {
+          "title": "VSCode: モードボタンの誤表示を修正",
+          "description": "新しい外観で遅い起動時にモードボタンが \"Manual\" と表示され、実際は別モードで実行されたケースの表示を修正した。"
+        },
+        {
+          "title": "VSCode: チャート表示遅延と選択問題を修正",
+          "description": "長時間セッションを遅い PC で開くとチャートが 1 分間隠れ、Shift+クリックやドラッグ選択が全選択直後に失敗する問題を修正した。"
+        },
+        {
+          "title": "VSCode: 許可リクエストのクリック無視バグを修正",
+          "description": "新しい外観で許可リクエストの \"Yes\" がマウスが動くまでクリックを無視していた問題を修正した。"
+        },
+        {
+          "title": "VSCode: Welcome ページと空ウィンドウでの Esc キー動作を修正",
+          "description": "Welcome ページや空ウィンドウ、サインアウト中に Cmd/Ctrl+Esc が何も起こらなかった問題を修正した。"
+        },
+        {
+          "title": "VSCode: 入力割り込みバグを修正",
+          "description": "使用量増加リクエストへの回答が遅れた際に、ユーザーの入力が中断されていた問題を修正した。"
+        },
+        {
+          "title": "VSCode: Windows パスのバックスラッシュ欠落を修正",
+          "description": "新しい外観で `.claude` や `__tests__` などフォルダーへの Windows パスがバックスラッシュを失う問題を修正した。"
+        },
+        {
+          "title": "VSCode: セッションリストのリロード後クローズバグを修正",
+          "description": "ウィンドウリロード後にセッションリストが自動で閉じてしまう問題を修正した。"
+        },
+        {
+          "title": "VSCode: 浅いウィンドウ再オープン時の拡張機能起動バグを修正",
+          "description": "フローティングエディタウィンドウが遅く再オープンする際、拡張機能が起動しなかった問題を修正した。"
+        },
+        {
+          "title": "VSCode: Diff 表示の不具合を修正",
+          "description": "新しい外観で Diff が最初は空白、2 回クリックで閉じる、テーマによって削除行が薄く表示、docstring 以下の文字色、`->` や `--force` 内のコードラップなどの問題を修正した。"
+        },
+        {
+          "title": "VSCode: フォントサイズ設定の無視バグを修正",
+          "description": "`chat.editor.fontSize` が 12 と 14 に設定されても新しい外観で無視されていた問題を修正した。"
+        },
+        {
+          "title": "VSCode: プラン別週次制限バナーの表記を修正",
+          "description": "Pro と Enterprise プランでパネルの制限バナーが \"weekly Sonnet limit\" と表示されていた問題を修正した。"
+        },
+        {
+          "title": "VSCode: 読み取り専用 Diff タブでの Yes 動作を修正",
+          "description": "新しい外観で読み取り専用 Diff タブでファイル編集時に Yes を選択すると、Replace All や他拡張機能での変更が失われていた問題を修正した。"
+        },
+        {
+          "title": "VSCode: テスト・ビルド等の結果表示バグを修正",
+          "description": "`head` や `tail` などでパイプされたテスト、ビルド、型チェック、リンターが失敗しても新しい外観で合格と表示されていた問題を修正した。"
+        },
+        {
+          "title": "VSCode: OpenTelemetry 環境変数の保持を修正",
+          "description": "GitHub Copilot Chat が有効で OpenTelemetry エクスポートがオフの場合、ウィンドウ再オープンで Claude Code チャットのシェル環境変数 `OTEL_EXPORTER_OTLP_ENDPOINT` が失われていた問題を修正した。"
+        },
+        {
+          "title": "VSCode: 未回答の Consumer Terms 表示バグを修正",
+          "description": "未回答の Consumer Terms がクラッシュとして表示されていた問題を、パネルに対処方法と回答手順を示すように変更した。"
+        },
+        {
+          "title": "VSCode: Auto モードでのチェックリスト表示バグを修正",
+          "description": "Auto モードで \"Learn Claude Code\" チェックリストが自動で Edit に切り替えるように促し、ステップ名も変更した問題を修正した。"
+        },
+        {
+          "title": "VSCode: 使用制限バナーのリセット表示バグを修正",
+          "description": "新しい外観で使用制限バナーがリセット後も制限に達したと表示し続けていた問題を修正し、クレジット使用時の警告に注記を追加した。"
+        },
+        {
+          "title": "VSCode: 失敗表示の詳細化を改善",
+          "description": "新しい外観で失敗したスラッシュコマンド、編集、読み取り、MCP 呼び出し、ブロックされたツール呼び出し、クラッシュなどが具体的なエラーメッセージを示し、実行されなかったステップはその旨を表示するように改善した。"
+        },
+        {
+          "title": "VSCode: 作業行ステータス表示を改善",
+          "description": "新しい外観で作業行に経過時間を表示し、Claude が考えている、Claude Code が起動中、Stop フックが遅い、サーバーが過負荷・無応答のときに明示するようにした。"
+        },
+        {
+          "title": "VSCode: エージェント表示を改善",
+          "description": "新しい外観でエージェント行にエージェント名とタスクを表示し、エージェントマップで各作業中エージェントの最新ステップを示し、過去ステップは折りたたみ、完了エージェントカードにレポートを表示するようにした。"
+        },
+        {
+          "title": "VSCode: コマンド許可カードを改善",
+          "description": "新しい外観でコマンド許可カードに、なぜコマンドがチェックできないか、注意が必要かを多くのケースで説明するようにした。"
+        },
+        {
+          "title": "VSCode: Bedrock のモデルメニューを改善",
+          "description": "新しい外観で Bedrock のモデルメニューに、アプリケーション推論プロファイル ARN がモデルファミリーまたは短い ID として表示され、完全な ARN はツールチップで表示されるようにした。"
+        },
+        {
+          "title": "VSCode: 長い会話のロード速度を改善",
+          "description": "Pro と Max プランでモッド未導入時、リモートウィンドウ（SSH、WSL、コンテナ）で非常に長いターンや大量コードブロック・テーブル・数式を含む返信のロード速度を向上させた。"
+        },
+        {
+          "title": "VSCode: 許可カードのレイアウトを改善",
+          "description": "新しい外観で許可カードの上部行が占有するスペースを減らし、Claude の理由がより多く表示されるようにした。"
+        },
+        {
+          "title": "VSCode: 読み取り体験を改善",
+          "description": "新しい外観の `/` メニューで各コマンドの説明を表示し、リンク先を示し、メッセージや Claude の質問中のコードをコードとしてハイライト表示するようにした。"
+        },
+        {
+          "title": "VSCode: MCP 結果の画像表示順を改善",
+          "description": "新しい外観で MCP 結果の画像が長文の後ろではなく、最初に 1〜2 枚表示されるようにした。"
+        },
+        {
+          "title": "VSCode: ツール行の表示を改善",
+          "description": "JSON のレコードリストをテーブルとして表示し、プランにタイトルを付け、Chrome の Claude ステップを 1 行にまとめ、`git diff` の変更行をラップ表示するようにした。"
+        },
+        {
+          "title": "VSCode: 超長ターン・大量コードブロックの速度を改善",
+          "description": "新しい外観で非常に長いターンや多数のコードブロック・テーブル・数式を含む返信、暗黒テーマでの長いチャットコピーの開く速度を向上させた。"
+        },
+        {
+          "title": "VSCode: メッセージ表示を改善",
+          "description": "新しい外観で深くネストした @ メンションされたファイル名を表示し、プラグイン・`/loop`・スケジュールタスクからのプロンプトに送信者名を付与した。"
+        },
+        {
+          "title": "VSCode: コマンド行表示を改善",
+          "description": "新しい外観で `git status` の変更ファイル、Python トレースバックの失敗行、PowerShell のファイル名、インラインスクリプト後のコマンドが常に視認できるようにした。"
+        },
+        {
+          "title": "VSCode: コマンド結果の列揃えを改善",
+          "description": "新しい外観で `/code-review` の所見をファイルリンク付きの行として表示し、シンプルな確認はノートとして読み上げ、`/skill-doctor` の列を整列させた。"
+        },
+        {
+          "title": "VSCode: リスト表示を改善",
+          "description": "新しい外観で古いモデルを \"More models\" の下に折りたたみ、未接続の claude.ai コネクタを 1 行で折りたたみ、低幅パネルや質問で行数を増やすようにした。"
+        },
+        {
+          "title": "VSCode: モードメニューの説明文を改善",
+          "description": "新しい外観のモードメニューで Manual、Edit automatically、Auto の説明文を改善した。"
+        },
+        {
+          "title": "VSCode: 背景作業表示を改善",
+          "description": "新しい外観で \"Show output\" リンクでライブ出力と Stop が開け、行にコマンド名を表示し、監視イベントで捕捉した行を示すようにした。"
+        },
+        {
+          "title": "VSCode: グループ化セッション上限を変更",
+          "description": "プロジェクトあたりのグループ化セッション上限を 1,000 から 10,000 に変更し、上限超過時に通知を追加した。"
+        },
+        {
+          "title": "VSCode: Diff 表示位置を変更",
+          "description": "ローカルウィンドウ幅が 800 px 以上で Claude が単独の場合、Diff を会話横に開くようにし、リクエストが隠れないようにした。"
+        },
+        {
+          "title": "VSCode: 使用リセット時間表示をローカライズ",
+          "description": "使用リセット時間の表示形式を VS Code の表示言語に合わせ、デフォルト設定時にローカライズされるようにした。"
+        }
+      ]
+    }
+  ],
+  "translatedAt": "2026-12-02T06:40:38.457Z"
+}
