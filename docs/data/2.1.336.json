@@ -1,0 +1,42 @@
+{
+  "version": "2.1.336",
+  "tagName": "v2.1.336",
+  "publishedAt": "2026-12-03T20:16:11Z",
+  "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336",
+  "counts": {
+    "破壊的変更": 0,
+    "新機能": 14,
+    "改善": 6,
+    "その他": 100,
+    "バグ修正": 62
+  },
+  "hasBreakingChanges": false,
+  "sections": [
+    {
+      "category": "新機能",
+      "items": [
+        {
+          "title": "Claude Code が Anthropic の Enterprise Admin Console で管理されている組織から適用する設定に、フックとステータスラインを追加しました。コンソールに既に保存されているフックも含まれます。",
+          "description": ""
+        },
+        {
+          "title": "Anthropic の Enterprise Admin Console で管理されている組織における Amazon Bedrock、Mantle、Google Cloud の Agent Platform、Microsoft Foundry 接続に対して、ベース URL のサポートを追加しました。",
+          "description": ""
+        },
+        {
+          "title": "Enterprise Admin Console の組織向けに、Amazon Bedrock プロキシ用の ID プロバイダーサインインを追加しました。管理者が `/gateway-sign-in/callback` アドレスを登録したら、`/login` を実行してください。",
+          "description": ""
+        },
+        {
+          "title": "`/status` に、Anthropic の Enterprise Admin Console で管理されている組織向けの行を追加しました：選択された AWS プロファイルと、サインインが自分の `ANTHROPIC_BASE_URL` とどのように関連しているかを表示します。",
+          "description": ""
+        },
+        {
+          "title": "Remote Control から、処理中のエージェントチームメイトの",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "translatedAt": "2026-12-03T22:02:39.242Z"
+}
