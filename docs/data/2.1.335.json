@@ -1,0 +1,87 @@
+{
+  "version": "2.1.335",
+  "tagName": "v2.1.335",
+  "publishedAt": "2026-12-03T00:17:36Z",
+  "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+  "counts": {
+    "破壊的変更": 0,
+    "新機能": 11,
+    "改善": 7,
+    "その他": 54,
+    "バグ修正": 53
+  },
+  "hasBreakingChanges": false,
+  "sections": [
+    {
+      "category": "新機能",
+      "items": [
+        {
+          "title": "`claude mcp add --web` を追加し、課金プランで端末からリモート MCP サーバーを claude.ai コネクタとして追加できるようにしました",
+          "description": ""
+        },
+        {
+          "title": "`/model`, `/effort`, `/mcp`, `/advisor`, `/tui`, `/color` 引数にタブ補完を追加しました。これらおよび `/plugin` と `/config` メニューでは、矢印で行を選択しない限り Enter キーで入力した内容が実行されます",
+          "description": ""
+        },
+        {
+          "title": "クリックで閲覧を追加しました：VS Code のフルスクリーン外、git リポジトリ内、幅 110 列以上のウィンドウで、返信やツール行にあるファイルパスをクリックすると、チャット横にそのファイルが表示され、該当行にジャンプします",
+          "description": ""
+        },
+        {
+          "title": "リポジトリの `.claude/skills` にあるプラグインと mod をロードするクラウドセッションをサポートしました。`../` でプラグインフォルダを超えるフックは失敗し、シェルコマンドをブロックする可能性があります",
+          "description": ""
+        },
+        {
+          "title": "`/login` から組織のゲートウェイに ID プロバイダ経由でサインインを完了できる方法を追加しました。SSH 経由やディスプレイのない Linux でも利用可能です",
+          "description": ""
+        },
+        {
+          "title": "`/claude-api harness-audit` を追加し、旧モデル用に書かれたエージェントハーネスコード（ループ制限、サブエージェント、コンテキスト管理、注入リマインダー、セッション開始コード）を検出し、差分として修正案を提示します",
+          "description": ""
+        },
+        {
+          "title": "`session.start` フック内で `on()` を呼び出す mod をサポートし、fetch や MCP 呼び出しに基づいてフックを登録できるようにしました",
+          "description": ""
+        },
+        {
+          "title": "`session.stop` mod イベントに `source` と `via` を追加し、Stop を送信した主体とその到達経路を示します",
+          "description": ""
+        },
+        {
+          "title": "`claude plugin list --json` に `requiredByOrganization` を追加し、組織が必須とするプラグインを示します",
+          "description": ""
+        },
+        {
+          "title": "ターンが中断されたときに発火する `Interrupt` フックイベントを追加し、中断したのが人物、別セッション、またはシステムかを示します",
+          "description": ""
+        },
+        {
+          "title": "`/access` を追加し、claude.ai アカウントが所属する認証プログラム（例：Cyber Verification Program）を確認できるようにしました",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "改善",
+      "items": [
+        {
+          "title": "`/claude-api prompt-audit` を改善し、広範な ask-first ルール、always-delegate 指示、\"treat earlier answers as done\" 行をフラグし、モデルが必要とする stop-early ガイダンスを保持します",
+          "description": ""
+        },
+        {
+          "title": "\"Autocompact is thrashing\" エラーを改善し、コンテキストで最も占める指示ファイル（例：CLAUDE.md）名を表示するようにしました",
+          "description": ""
+        },
+        {
+          "title": "スクリーンリーダー向けに `/usage` を改善し、各制限のパーセンテージが二度ではなく一度だけ読み上げられます",
+          "description": ""
+        },
+        {
+          "title": "ホストアプリが切断されたセッションを改善し、Claude にツールが実行できない旨を伝えて各ツールの再試行をやめ、次に進むようにしました",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "translatedAt": "2026-12-03T01:47:15.732Z"
+}
