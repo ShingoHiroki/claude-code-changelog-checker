@@ -1,0 +1,133 @@
+{
+  "version": "2.1.339",
+  "tagName": "v2.1.339",
+  "publishedAt": "2026-12-07T21:23:46Z",
+  "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+  "counts": {
+    "破壊的変更": 2,
+    "新機能": 7,
+    "改善": 5,
+    "その他": 80,
+    "バグ修正": 29
+  },
+  "hasBreakingChanges": true,
+  "sections": [
+    {
+      "category": "破壊的変更",
+      "items": [
+        {
+          "title": "作業ディレクトリ外で最初の読み取りが行われる前に、オートモードのワンタイム質問を削除しました；`permissions.blockReadsOutsideWorkingDirectories` は依然としてそのような読み取りをブロックします",
+          "description": ""
+        },
+        {
+          "title": "ターミナル内のClaudeの質問からオプションプレビューと「Chat about this」行を削除しました",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "新機能",
+      "items": [
+        {
+          "title": "`/model` に Bedrock、Vertex、Foundry 用の Haiku 5.5 を追加しました",
+          "description": ""
+        },
+        {
+          "title": "会話が開始したアカウントまたは組織とは異なるアカウント・組織で続く場合に、ターミナルにプロンプトを追加し、終了、ログイン変更、コピーで続行のオプションを提供します",
+          "description": ""
+        },
+        {
+          "title": "「このセッションは別のアカウントに属しています」ダイアログに「次回から聞かない」選択肢を追加し、`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` でダイアログを無効化できます（anthropics/claude-code#113656）",
+          "description": ""
+        },
+        {
+          "title": "Code Mode に Remote Control、`/background`、`/fork` を追加しました",
+          "description": ""
+        },
+        {
+          "title": "Remote Control セッションで実行中のコマンドに対して「View live output」を追加しました",
+          "description": ""
+        },
+        {
+          "title": "Anthropic へ直接またはゲートウェイ経由で接続し、置き換えるサーバー側チェックを受け取らないセッションで、オートモードの組み込み安全チェックが終了することを警告します",
+          "description": ""
+        },
+        {
+          "title": "Anthropic へ直接またはゲートウェイ経由で接続するセッションで、オートモードの組み込み安全チェック終了後にツール入力を編集するフックに何が変わるかを警告します",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "改善",
+      "items": [
+        {
+          "title": "サブエージェント起動を改善：Claude がセッションのモデルより高価なモデルを自動で選択する可能性が低くなりました",
+          "description": ""
+        },
+        {
+          "title": "メモリ使用量を改善、特にファイルが多数存在するフォルダー（例: ホームフォルダー）で効果的です",
+          "description": ""
+        },
+        {
+          "title": "Claude の選択肢質問を改善：任意の選択肢に自分の言葉で入力でき、Esc で入力内容をプロンプトへ移動します",
+          "description": ""
+        },
+        {
+          "title": "Anthropic に直接接続中に返信途中でオートモードに切り替える際の挙動を改善：残りの編集やコマンドが承認を求める回数が減少します",
+          "description": ""
+        },
+        {
+          "title": "Vertex と Foundry でサーバーエラーによりレスポンスが途切れた際の復旧を改善：`claude -p` とサブエージェントはリトライ間に待機し、リトライ上限まで再試行します",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "その他",
+      "items": [
+        {
+          "title": "Mods: `$.model.complete` と `$.model.stream` にメッセージ、ツール、`from` オプションを追加しました；`from` はキャッシュされたプレフィックスから会話を続行します",
+          "description": ""
+        },
+        {
+          "title": "Self-hosted runner: ホスト設定をコピーできない場合の起動時警告を追加しました；次回更新前に原因を修正してください",
+          "description": ""
+        },
+        {
+          "title": "Remote Control: Changes と Create PR が、セッションの作業ツリーが作成されたブランチではなくデフォルトブランチを使用していた問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Remote Control: 質問カードで選択した回答が、最後の回答をメッセージとして入力した際に失われていた問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Remote Control: `/goal` で設定した目標が claude.ai/code 上でセッションをフォローした際に表示されなかった問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Windows: クラウドドライブ上でオンライン専用だった `.claude.json` が読み込めずデフォルト設定で上書きされていた問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Windows: VS Code で worktree が拒否されていた問題を修正；メインチェックアウトの信頼・自動メモリ・MCP サーバーを使用するようになり、worktree に追加したサーバーは再度追加が必要です",
+          "description": ""
+        },
+        {
+          "title": "Self-hosted runner: トークンが数分間更新できずに実行中セッションが終了する問題と、SHA-256 Git リポジトリでセッションが起動しない問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "使用量制限でクラウドセッションが繰り返しリクエスト拒否される 2.1.337 の修正を元に戻しました；Stop を押した後に Claude が再起動する可能性があったためです",
+          "description": ""
+        },
+        {
+          "title": "全プラットフォーム向けバイナリを事前コンパイルに変更；`BUN_INS",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "translatedAt": "2026-12-07T22:39:10.618Z"
+}
