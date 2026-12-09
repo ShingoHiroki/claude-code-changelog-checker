@@ -1,0 +1,100 @@
+{
+  "version": "2.1.341",
+  "tagName": "v2.1.341",
+  "publishedAt": "2026-12-09T20:25:55Z",
+  "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+  "counts": {
+    "破壊的変更": 0,
+    "新機能": 1,
+    "改善": 7,
+    "その他": 48,
+    "バグ修正": 34
+  },
+  "hasBreakingChanges": false,
+  "sections": [
+    {
+      "category": "新機能",
+      "items": [
+        {
+          "title": "`customHeadersHelper` を追加しました。これは、短命トークンが必要なゲートウェイ向けに、モデルリクエストに HTTP ヘッダーを追加するコマンドの設定です",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "改善",
+      "items": [
+        {
+          "title": "コンパクション速度を改善しました：`/compact`、auto‑compact、`/rewind` が下書きなしで直接サマリーを書き込むようになりました",
+          "description": ""
+        },
+        {
+          "title": "多数のプラグインがある場合の読み込み速度を改善しました。特に Windows で効果があります",
+          "description": ""
+        },
+        {
+          "title": "エージェントビューを改善しました。表示中は、完了したエージェントが通常 1 時間ではなく最大 4 時間まで待機状態を保持します",
+          "description": ""
+        },
+        {
+          "title": "プラン承認を改善しました。「Yes」が選択された状態で入力を開始すると、文字がフィードバックとして Claude に送信されます",
+          "description": ""
+        },
+        {
+          "title": "Linux と WSL を改善しました。サンドボックスが開始できないときに理由を表示します",
+          "description": ""
+        },
+        {
+          "title": "クラウドセッションを改善しました。ネットワーク設定でサイトがブロックされたことを Claude が検知できるようになり、他のサイトを試す頻度が減ります",
+          "description": ""
+        },
+        {
+          "title": "管理設定を改善しました。組織の自動モードをオフにすると、実行中のセッションにも適用され、次に自動モードに入ったときにすぐ反映されます",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "その他",
+      "items": [
+        {
+          "title": "Remote Control：拒否されたリクエストが1回だけで接続が終了していた問題と、[Stop all tasks] を押した後に Claude が自動で再起動していた問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Remote Control：再接続後にセッションタイトルが変わる問題と、新しい名前が VS Code や Claude アプリに伝わらない問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Remote Control：電話とウェブで、セーフガードが会話を別モデルに切り替えたときに通知が表示されなかった問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Windows：Claude が実行したコマンドがアプリ終了後も継続していた問題と、リワインド後にバックグラウンドコマンドが残っていた問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Windows：VS Code で信頼したフォルダーがターミナルでも再度確認される問題、逆にターミナルで信頼したフォルダーが VS Code で再確認される問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "サンドボックス化されたコマンドがデフォルトで保存された SSH、クラウド等のログイン情報を読み取らないよう変更しました。`sandbox.filesystem.allowRead` で個別に許可でき、すべて許可する場合は `sandbox.credentials.preset` を `\"none\"` に設定してください",
+          "description": ""
+        },
+        {
+          "title": "Claude Desktop 管理者向けに変更：Desktop では保存されたログインの非表示が一時停止されます。ただしテレメトリがオフの場合や、Claude Code の設定でサンドボックスが有効になるサードパーティプロバイダーでは除外されます",
+          "description": ""
+        },
+        {
+          "title": "Claude Desktop 管理者向けに変更：アクセスを維持するには、管理設定で `sandbox.credentials.preset` を `\"none\"` に設定してください。`parentSettingsBehavior: \"merge\"` がない場合、そこに設定されたものはすべてサンドボックスをオフにします",
+          "description": ""
+        },
+        {
+          "title": "デモモード（`IS_DEMO`）とバックグラウンドセッションでフォルダー信頼の確認を求めるように変更しました。これをスキップするには、`~/.claude.json` の `projects[\"<path>\"].hasTrustDialogAccepted` を `true` に設定してください（Windows のパスでは",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "translatedAt": "2026-12-09T23:57:47.822Z"
+}
