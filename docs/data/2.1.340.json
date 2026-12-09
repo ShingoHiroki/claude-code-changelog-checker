@@ -1,0 +1,281 @@
+{
+  "version": "2.1.340",
+  "tagName": "v2.1.340",
+  "publishedAt": "2026-12-08T22:05:51Z",
+  "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+  "counts": {
+    "破壊的変更": 0,
+    "新機能": 3,
+    "改善": 2,
+    "その他": 41,
+    "バグ修正": 29
+  },
+  "hasBreakingChanges": false,
+  "sections": [
+    {
+      "category": "新機能",
+      "items": [
+        {
+          "title": "管理設定に `lockedEffortLevel` を追加し、管理者が組織の effort level をロックできるようにしました",
+          "description": ""
+        },
+        {
+          "title": "Vertex AI を使用し、Anthropic の Enterprise Admin Console で管理されている組織向けに、`/login` に Google サインインを追加しました；これにより自分の gcloud 資格情報の代わりに使用されます",
+          "description": ""
+        },
+        {
+          "title": "組織が設定したプラグインがインストールできない場合、また `claude -p` がトランスクリプトを保存できない場合に警告を表示するようにしました",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "改善",
+      "items": [
+        {
+          "title": "非常に大きなファイル内の小さな編集に対する diff の速度を向上させました",
+          "description": ""
+        },
+        {
+          "title": "クラウドのスケジュールタスクを改善しました：Claude がウェブページを開くよう求めたときに誰も回答しなければ、代わりにページを検索するようになりました",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "その他",
+      "items": [
+        {
+          "title": "Gateway: `managed.require_loaded_settings` を追加しました。これにより、組織の設定がロードされていない Claude Code を使用しているユーザーからのリクエストが拒否されます",
+          "description": ""
+        },
+        {
+          "title": "Gateway: 監査イベントにサインイン情報と各リクエストの IP アドレスおよびユーザーエージェントを追加しました",
+          "description": ""
+        },
+        {
+          "title": "Gateway: `chatTabEnabled` など、2026年12月17日以降 Claude Desktop が受け付けなくなる4つの設定に関する起動時警告を追加しました",
+          "description": ""
+        },
+        {
+          "title": "Remote Control: Claude がメッセージを読み取る前に Claude Code が閉じたり再起動した際にメッセージが失われる問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Windows: Git など別プログラムを起動した際にローカル Python MCP サーバーのツールがハングする問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Windows: アクセスできないネットワークドライブや SSH 経由でコマンドを停止した後もハングしたり実行し続ける問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Windows: セッションごとのメモリ使用量を約4分の1に削減し、Bedrock、Vertex、Foundry 上でフックが起動する速度を改善しました",
+          "description": ""
+        },
+        {
+          "title": "accept edits モードを変更し、`mv` のたびに確認するようにしました。そのモードでのヘッドレス、バックグラウンド、スケジュール実行には `Bash(mv *)` のような許可ルールが必要になります",
+          "description": ""
+        },
+        {
+          "title": "auto モードを変更し、MCP サーバーからのブラウザやシミュレータ操作（例: Playwright のクリック）が安全チェックでフラグ付けされた場合、ルールで許可されていてもブロックするようにしました",
+          "description": ""
+        },
+        {
+          "title": "macOS 15 以降でのコンピュータ使用をバックグラウンドで動作するよう変更しました。これにより Mac を使い続けられます。元に戻すには `/config` の「How Claude uses the apps you allow」を変更してください",
+          "description": ""
+        },
+        {
+          "title": "Claude Code が Team または Enterprise のログインが期限切れになると、保存された Console サインインで継続せず、通常は停止するように変更しました",
+          "description": ""
+        },
+        {
+          "title": "Remote Control がコンピュータが別のアカウントでサインインしたときに停止し、デスクトップアプリは別アカウントに属する以前のメッセージなしで起動するように変更しました",
+          "description": ""
+        },
+        {
+          "title": "サードパーティのマーケットプレイスからのプラグインを変更しました。プラグインのマーケットプレイスリストへのほとんどの編集は、新しいバージョンまたは再インストール時にのみ通知されます",
+          "description": ""
+        },
+        {
+          "title": "git のアドレス書き換え（`insteadOf`）がテンプレートから適用できない場合、プラグインのダウンロードが失敗するように変更しました",
+          "description": ""
+        },
+        {
+          "title": "プロジェクトやプラグインからのスキル、コマンド、エージェントは、ファイル冒頭の frontmatter が 64 KB を超える場合にロードされないように変更しました。`/status` がそのファイル名を表示します",
+          "description": ""
+        },
+        {
+          "title": "Esc キーが、Claude が作業中に再開を依頼したワークフローもキャンセルするよう変更しました",
+          "description": ""
+        },
+        {
+          "title": "「You should know」プラグインが、メモを無視した理由を 5 回に 1 回だけ尋ねるよう変更しました",
+          "description": ""
+        },
+        {
+          "title": "Windows: Bash コマンドのバックスラッシュ処理を Git Bash に合わせて変更しました。連続する二つのバックスラッシュを含むコマンドはスキルや指示で確認してください",
+          "description": ""
+        },
+        {
+          "title": "Self-hosted runner: （破壊的な）セッションが `managed-settings.json` のクラウドプロバイダーとサインインコマンドを使用するよう変更しました。更新前に不要なエントリは削除してください",
+          "description": ""
+        },
+        {
+          "title": "Self-hosted runner: オーケストレータが終了時に `--debug-dir` に書き込んだファイルを削除するよう変更しました",
+          "description": ""
+        },
+        {
+          "title": "[VSCode] チャットパネルで入力したテキストが失われる問題、クリックが無視される問題、プロンプト回答後にキーボードショートカットが開いているファイルに作用する問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "[VSCode] セッションリストに削除済みセッションが表示される問題と、Web セッションの読み込みに失敗することがある問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "[VSCode] 推奨タスクがそのセッションのモードではなくデフォルトモードで開始される問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "[VSCode] 主に長時間セッションでのメモリ使用量を改善し、非常に長いセッションが開く際の短時間のフリーズを修正しました",
+          "description": ""
+        },
+        {
+          "title": "[VSCode] macOS 14 以降で拡張機能インストール後の Claude Code の初回起動速度を改善しました",
+          "description": ""
+        },
+        {
+          "title": "[VSCode] 新デザインのスタート画面を改善し、最近のセッションにどれが入力を必要としているかが表示されるようにしました",
+          "description": ""
+        },
+        {
+          "title": "[Claude Code on the web] 一部のクラウドセッションで、より多くのコマンドに対してライブ出力を追加し、実行中に結果を追跡できるようにしました",
+          "description": ""
+        },
+        {
+          "title": "[Claude Code on the web] クラウドセッションで Stop を押した直後に Claude が再起動することがある問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "[Claude Code on the web] 下書きプルリクエスト用のスケジュールタスクが実行されないことが多かった問題と、実行中に一回限りのタスクがスケジュールタスクページに表示されない問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "[Claude Code on the web] 長いコマンドの全出力や、リポジトリがないセッションのファイルが開かないことが多かった問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "[Claude Code on the web] クラウドおよび Remote Control セッションで `/output-style` が拒否される問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "[Claude Code on the web] 開いているファイルが、Claude が編集中でも通常はリアルタイムで更新され、完了時だけでなくなるよう改善しました",
+          "description": ""
+        },
+        {
+          "title": "[Claude Code on the web] クラウドセッションが1メッセージで受け取れる画像数を増やしました",
+          "description": ""
+        },
+        {
+          "title": "[Claude Code on the web] GitHub が接続されていないため実行できないスケジュールタスクのページに、通常はその旨が表示されるよう改善しました",
+          "description": ""
+        },
+        {
+          "title": "[Claude Code on the web] アイドル状態のクラウドセッションをアーカイブする際、バックグラウンドタスクが実行中の場合は確認をスキップするよう変更しました。アーカイブはタスクを停止する可能性があります",
+          "description": ""
+        },
+        {
+          "title": "[Remote Control] コンピュータ側でしか回答できない質問でセッションが停止したように見える問題を修正し、現在はその旨を表示します（Claude Code v2.1.326 以降が必要）",
+          "description": ""
+        },
+        {
+          "title": "[Remote Control] Open in Terminal と `/teleport` が時々空のセッションを開くコマンドを返す問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "[Remote Control] claude.ai/code がターミナルセッションの費用を $0.00 と表示し、変更なしの行が非表示になる問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "[Claude Tag] Enterprise プランで Slack ID がある場合、Claude が Slack チャンネルに初めて追加または使用されたときに Compliance API にレコードを追加しました",
+          "description": ""
+        },
+        {
+          "title": "[Claude Tag] 環境のセットアップスクリプトが多くの新しい Slack スレッドで再度実行される問題を修正し、Claude がより早く開始できるようにしました",
+          "description": ""
+        },
+        {
+          "title": "[Claude Tag] 環境のネットワークアクセスが制限されている場合に、Claude がチャンネルの GitHub リポジトリを利用できないことがある問題を修正しました",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "バグ修正",
+      "items": [
+        {
+          "title": "Intel (x64) Linux コンテナ上で、Apple silicon 搭載 Mac の場合に Claude Code がクラッシュする問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Claude Code が応答途中に強制終了された後、再開した会話でメッセージが欠落することがある問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "git が応答しないとき（セッションの終了、再開、ワークツリー使用時など）に Claude Code がハングする問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "短時間で連続して貼り付けたときに貼り付けテキストが失われる問題と、非英語文字が乱れる問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "起動時に入力したメッセージが Remote Control に関する質問への回答として誤って扱われる問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "サインイン後に Claude Code を再起動しないとコンピュータ使用が有効にならない問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Code Mode が質問や権限プロンプトを回答前に閉じてしまうことや、バックグラウンドエージェントが忙しい間にメッセージが保留される問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "ファイルの読み取りや編集に20秒超かかった場合に Code Mode が停止していた問題を修正し、最大5分待機するようにしました",
+          "description": ""
+        },
+        {
+          "title": "テレメトリがオフの状態で API エラー後に画面が何も表示されず長時間待機する問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "auto モードがフックで変更された多くのアクションを拒否していた問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "リモートサーバーからの遅い応答の後に MCP ツールが利用不可のままになる問題、悪い応答後に呼び出しがハングする問題、画像が多数ある結果が途中で切れる問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "一部のコンピュータで `localhost` の HTTP フックが拒否される問題と、デスクトップアプリで以前のメッセージを編集した後に SessionStart フックの出力が Claude に届かない問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "`/clear`、リワインド、フォーク後に公開できなかったアーティファクトが、アカウント切替後に開けない、または誤って欠落と報告される問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Claude が実行する `pkill` と `kill` コマンドが、デスクトップアプリをクラッシュさせたり自セッションを終了させたりする問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "デスクトップアプリのサイドチャットやフォークで、バックグラウンドコ",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "translatedAt": "2026-12-09T07:34:16.422Z"
+}
