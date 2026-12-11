@@ -1,0 +1,104 @@
+{
+  "version": "2.1.345",
+  "tagName": "v2.1.345",
+  "publishedAt": "2026-12-10T22:04:55Z",
+  "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+  "counts": {
+    "破壊的変更": 0,
+    "新機能": 10,
+    "改善": 5,
+    "その他": 52,
+    "バグ修正": 38
+  },
+  "hasBreakingChanges": false,
+  "sections": [
+    {
+      "category": "新機能",
+      "items": [
+        {
+          "title": "ワークフローが失敗したり中止したりした場合に再開できる機能を追加しました: `/workflows` で `p` を押します。完了したエージェントは再実行されません",
+          "description": ""
+        },
+        {
+          "title": "フルスクリーンモードでドラッグせずにテキストを選択できる Shift‑click を追加しました。開始位置をクリックし、終了位置を Shift‑click。Shift‑click を Claude Code に渡すターミナルで動作します",
+          "description": ""
+        },
+        {
+          "title": "サブスクライバー向けに、ファストモードが使用クレジットを消費する旨の通知を追加しました: 起動時にオンの場合に表示し、`/fast` でも表示します",
+          "description": ""
+        },
+        {
+          "title": "暗号解析フラグを保護するメッセージの自動モデル切り替えを追加しました: Fable 5.2 は Fable 5.1 に、Opus 5.5 は Opus 5 に切り替わります",
+          "description": ""
+        },
+        {
+          "title": "Anthropic の Enterprise Admin Console で管理される組織向けに、Workforce Identity (Vertex AI) と Microsoft Entra ID (Foundry) のサインインを `/login` に追加しました。gcloud や az の代替です",
+          "description": ""
+        },
+        {
+          "title": "管理設定に `permissions.webFetchAllowRulesSkipAsk` を追加しました: この設定が有効だと、許可したサイトは質問せずに Claude が取得し、他のサイトについてはルールで質問させることができます",
+          "description": ""
+        },
+        {
+          "title": "管理設定 `sandbox.allowManagedExcludedCommandsOnly` を追加しました: これにより、管理者だけがサンドボックスからコマンドを除外できます",
+          "description": ""
+        },
+        {
+          "title": "ツール、パーミッション、Stop フックが受け取る情報に `model` と `context_window.context_window_size` を追加しました",
+          "description": ""
+        },
+        {
+          "title": "OpenTelemetry に `canonical_model` を追加しました。これにより、すべてのプロバイダーで同一の方法でモデル名が付けられ、各リクエストのコストとコンテキストウィンドウサイズが記録され、ロードできなかったプラグインのイベントも出力されます",
+          "description": ""
+        },
+        {
+          "title": "Bedrock と Vertex で、リージョン設定がモデルに合わない場合や、モデル設定の一部にだけ `[1m]` がある場合に警告を表示するようにしました",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "改善",
+      "items": [
+        {
+          "title": "起動が改善され、プロンプトが最大 2 秒早く表示されるようになりました",
+          "description": ""
+        },
+        {
+          "title": "スクリーンリーダーモードが改善され、MCP の質問やフォーム、タブ、`/diff` が選択項目を読み上げ、Ctrl+C がプロンプトのテキストフィールドをクリアします",
+          "description": ""
+        },
+        {
+          "title": "スクリーンリーダーモードで、上/下キーが `/` と `@` のサジェストを移動し、Enter は矢印で選択したかフルネームを入力したときだけコマンドを実行します",
+          "description": ""
+        },
+        {
+          "title": "自動セッションタイトルが改善され、作業のゴールを表す名前が付くようになりました",
+          "description": ""
+        },
+        {
+          "title": "`ANTHROPIC_BASE_URL` プロキシ経由のコスト計算が改善され、サブエージェントのステータス行で使用されるトークン数が大幅に削減されました",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "その他",
+      "items": [
+        {
+          "title": "Remote Control: コンピュータの時計が進んでいるときに 1 件の拒否リクエストでセッションが終了していた問題と、`claude remote-control` がスクリーンコードをログファイルに書き込んでいた問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Remote Control: ターミナルや VS Code が閉じている間にセッション名を変更すると、古い名前が残っていた問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Windows: 日本語・中国語・韓国語のコマンド出力が文字化け",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "translatedAt": "2026-12-11T02:26:25.231Z"
+}
