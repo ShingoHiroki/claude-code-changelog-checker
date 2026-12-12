@@ -1,0 +1,369 @@
+{
+  "version": "2.1.346",
+  "tagName": "v2.1.346",
+  "publishedAt": "2026-12-11T19:54:56Z",
+  "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+  "counts": {
+    "破壊的変更": 0,
+    "新機能": 5,
+    "改善": 2,
+    "その他": 39,
+    "バグ修正": 37
+  },
+  "hasBreakingChanges": false,
+  "sections": [
+    {
+      "category": "新機能",
+      "items": [
+        {
+          "title": "macOS 用リポジトリ作成許可",
+          "description": "`sandbox.allowNewRepositories` を macOS に追加。オンにすると、サンドボックス化されたコマンドがプロジェクト内で Git リポジトリをクローンまたは作成できるようになる。"
+        },
+        {
+          "title": "プラグイン削除時の警告追加",
+          "description": "`claude plugin uninstall` と `/plugin` に、プラグインの保存オプションやシークレットが削除されていない可能性がある場合の警告と次の対処手順を追加。"
+        },
+        {
+          "title": "OpenTelemetry へシステムプロンプトを記録",
+          "description": "`OTEL_LOG_SYSTEM_PROMPTS` を追加。端末および SDK セッションの OpenTelemetry トレーススパンにカスタム・追加システムプロンプトを入れる。デフォルトはオフ。"
+        },
+        {
+          "title": "OpenTelemetry にエラー情報を追加",
+          "description": "OpenTelemetry スパンに `error.type`、リクエスト設定、ツール名を含める。失敗したターンはステータス `error` になるため、ダッシュボードやアラートで集計できる。"
+        },
+        {
+          "title": "エントリポイント情報をメタデータに含める",
+          "description": "`cc_entrypoint`（使用中の Claude Code アプリ名）を LLM ゲートウェイ経由のリクエストの `metadata.user_id` に追加。`CLAUDE_CODE_ATTRIBUTION_HEADER=0` を設定すると除外できる。"
+        }
+      ]
+    },
+    {
+      "category": "改善",
+      "items": [
+        {
+          "title": "npm 12 インストール時のエラーメッセージ改善",
+          "description": "npm が Claude Code のインストールスクリプトをスキップした場合、エラーに修正コマンドを表示し、`claude` がステータス 126 で終了するようにした。"
+        },
+        {
+          "title": "クラウドセッションのネットワーク回復",
+          "description": "ネットワーク設定でサイトがブロックされた場合、Claude が公式の代替ソースを使用するか、サイト許可を促すようにした。"
+        }
+      ]
+    },
+    {
+      "category": "その他",
+      "items": [
+        {
+          "title": "macOS 起動時のログイン不具合修正",
+          "description": "起動時に \"Not logged in\" が表示される問題と、キーチェーンが遅い場合にリモート MCP サーバーが再度サインインを要求する問題を修正。キーチェーンがパスワード入力後に再ロックされるケースも改善。"
+        },
+        {
+          "title": "macOS サンドボックスでの sysctl 修正",
+          "description": "サンドボックスが許可する `hw.ncpu` 等の `sysctl` 値は取得でき、拒否されたものはエラーなく出力から除外するようにした。"
+        },
+        {
+          "title": "Linux サンドボックスでの隠しディレクトリ書き込み修正",
+          "description": "サンドボックス化されたコマンドが `~/.ssh`、`~/.aws`、`~/.okta` へ書き込んだ内容が無音で失われていた問題を修正。現在は書き込みに失敗するとエラーになる。"
+        },
+        {
+          "title": "Remote Control の端末メッセージ喪失修正",
+          "description": "Claude アプリが同一会話を再度開く際に、端末で入力したメッセージが失われていた問題を修正。"
+        },
+        {
+          "title": "Remote Control の通知によるターン失敗修正",
+          "description": "保存されたサインインが期限切れになった後、端末や `claude -p` セッションで通知が開始したターンが失敗する問題を修正。"
+        },
+        {
+          "title": "Windows PowerShell 5.1 のパイプ先コマンド消失修正",
+          "description": "Claude が Windows PowerShell 5.1 で別プログラムへパイプした際、最初のコマンドが失われていた問題と、古い Windows Terminal でフルスクリーン時のマウスホバー問題を修正。"
+        },
+        {
+          "title": "VS Code での MCP サーバー同期問題修正",
+          "description": "ターミナルで追加された MCP サーバーが同一フォルダーの VS Code に表示されない、逆も同様の問題を修正。"
+        },
+        {
+          "title": "macOS のホームフォルダー検索改善",
+          "description": "`rg` が `~/Library/Containers` と `~/Library/Group Containers` をスキップし、他アプリのデータアクセスプロンプトを減らすようにした。"
+        },
+        {
+          "title": "Windows の PowerShell 起動タイミング改善",
+          "description": "Bedrock、Vertex、Foundry での PowerShell コマンド開始を高速化し、テレメトリ無効時の挙動も改善。`CLAUDE_CODE_DISABLE_SHELL_HEAD_START=1` で無効化可能。"
+        },
+        {
+          "title": "auto モードでのフックスクリプトチェック変更",
+          "description": "`PreToolUse` と `PermissionRequest` フックが実行するスクリプトに対し、Claude の編集結果をチェックするよう auto モードを変更。"
+        },
+        {
+          "title": "`claude -p` のステータスコード変更",
+          "description": "テキストまたは JSON 出力で、スキルやカスタムコマンドがプロンプト構築に失敗した場合はステータス 1 で終了し、0 ではなくなる。"
+        },
+        {
+          "title": "`claude mcp get` の機密情報隠蔽",
+          "description": "`Authorization` トークン等のシークレットヘッダーや環境変数の値を `[REDACTED]` に置き換えて非表示化。スクリプトはマスクされた値を受け取れる。"
+        },
+        {
+          "title": "長大 MCP ツール結果のファイル保存",
+          "description": "50,000文字を超えるバックグラウンド MCP ツールの結果をファイルに保存し、コンテキスト使用量を削減。ツールは `anthropic/maxResultSizeChars` で上限を上げられる。"
+        },
+        {
+          "title": "macOS/Linux サンドボックスの読み取り権限変更",
+          "description": "Claude Code 本体を読み取り専用にし、プロジェクトが Claude Code または Agent SDK をインストールする場合は `npm ci` かパッケージ更新をサンドボックス外で行うように変更。"
+        },
+        {
+          "title": "`OTEL_LOG_TOOL_DETAILS` の拡張",
+          "description": "OpenTelemetry スパンにモデルに提示されたツール名も含めるように `OTEL_LOG_TOOL_DETAILS` を変更。"
+        },
+        {
+          "title": "`claude plugin validate` の警告レベル調整",
+          "description": "プラグインの `bin/` フォルダー内ファイルを警告ではなく注記として扱い、`--strict` が失敗しなくなるように変更。"
+        },
+        {
+          "title": "AWS GovCloud Bedrock の詳細ストリーミング設定",
+          "description": "`ANTHROPIC_BEDROCK_BASE_URL` が指すホストで、長いファイル書き込みがリアルタイムで表示されるようにした。`CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING=0` で無効化可能。"
+        },
+        {
+          "title": "Linux サンドボックスの PATH 優先度変更（破壊的）",
+          "description": "サンドボックスがシステムの `bwrap` と `socat` を、PATH 上で他が先にあっても起動するように変更。`sandbox.bwrapPath` と `sandbox.socatPath` で別パスを指定できる。"
+        },
+        {
+          "title": "セルフホストランナーの期限警告追加",
+          "description": "環境シークレットが期限切れになる 30 日前に毎日ログ警告を出し、期限時刻を示すメトリクスも追加。"
+        },
+        {
+          "title": "セルフホストランナーの待ち時間メトリクス追加",
+          "description": "`claude_code_self_hosted_runner_session_queue_wait_seconds` を各ランナーの `/metrics` に追加し、セッションがランナー待ちした秒数を測定。"
+        },
+        {
+          "title": "セルフホストランナー起動失敗時のログ追加",
+          "description": "git に資格情報がないためセッション開始できない場合の対処方法を示すログ行を追加。"
+        },
+        {
+          "title": "ディスク復元時の競合作業防止修正",
+          "description": "保持されたディスク上で再開したセッションが、同僚の作業を上書きしないよう、ブランチが追加したファイルが異なるか git フィルタを使用している場合は元ブランチから再開するように修正。"
+        },
+        {
+          "title": "Setup/Stop フックの二重実行修正",
+          "description": "ユーザー設定がバックグラウンドで、プロジェクト設定がフォアグラウンドで同時にリストされると、Setup または Stop フックが二回走る問題を修正。"
+        },
+        {
+          "title": "VSCode: MCP サーバーリンク対応",
+          "description": "サインインページなどリンクを要求する MCP サーバーへの対応と、パネルの旧デザインでのフォーム表示をサポート。"
+        },
+        {
+          "title": "VSCode: 編集競合防止修正",
+          "description": "同時にファイルを編集したときに、Claude の編集が開いているファイルから欠落したり、次の保存時に失われる問題を修正。"
+        },
+        {
+          "title": "VSCode: タブの未送信テキスト保持",
+          "description": "VS Code が拡張機能を再起動した際に、Claude タブに未送信のテキストが失われる問題を修正。"
+        },
+        {
+          "title": "VSCode: セッションリストのタグ付きチャット表示修正",
+          "description": "`<task>` などタグで始まるプロンプトかつタイトルなしのチャットが、セッションリストに欠落したりリロード後が空になる問題を修正。"
+        },
+        {
+          "title": "VSCode: クリック誤作動防止",
+          "description": "折りたたみ権限プロンプトの矢印をダブルクリックした際に、誤って回答が選択される問題を修正。"
+        },
+        {
+          "title": "VSCode: `/review`/`/new` コマンド衝突修正",
+          "description": "`/review` または `/new` を入力したときに、組み込みコマンドが自作コマンドと衝突して実行される問題を修正。"
+        },
+        {
+          "title": "VSCode: Rewind 時のファイル削除バグ修正",
+          "description": "メッセージ送信中に Claude が作業中のセッションをフォークした際、元セッションだけが編集したファイルが Rewind によって削除または元に戻される問題を修正。"
+        },
+        {
+          "title": "VSCode: セッショングループ同期修正",
+          "description": "同一リポジトリの別ウィンドウでグループ変更した際に、セッショングループが消える問題を修正。"
+        },
+        {
+          "title": "VSCode: Cursor での署名検証時ブロック回避",
+          "description": "署名検証が有効なとき、Cursor で拡張機能が変更済みとしてブロックされる問題を修正。"
+        },
+        {
+          "title": "VSCode: ターミナルの選択行保持修正",
+          "description": "ファイルを閉じた後でも、Claude Code のターミナルで選択した行が次のメッセージに付随し続ける問題（anthropics/claude-code#58886）を修正。"
+        },
+        {
+          "title": "VSCode: 音声入力ショートカットのキーボード対応",
+          "description": "`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` が設定されていると音声入力がオフになる問題と、ヒンディー語・ベンガル語・タミル語などのキーボードでショートカットが機能しない問題を修正。"
+        },
+        {
+          "title": "VSCode: 中国語・日本語・韓国語検索改善",
+          "description": "セッション検索で 2文字の CJK 語句がヒットしない問題を修正。"
+        },
+        {
+          "title": "VSCode: ファイルリンクのアンダースコア保持",
+          "description": "Claude の返信中の `__init__.py` などアンダースコア付きファイル名のリンクからアンダースコアが失われる問題を修正。"
+        },
+        {
+          "title": "VSCode: チャット起動速度改善",
+          "description": "Git の起動が遅い場合でも、チャットがより速く開くように改善。"
+        },
+        {
+          "title": "VSCode: ウィンドウリロード時のターン継続モード修正",
+          "description": "ウィンドウリロードで中断されたターンが、Manual モードではなく、送信時のモードで続行するように変更。"
+        },
+        {
+          "title": "VSCode: 使用率バーの警告閾値統一",
+          "description": "使用率バーが claude.ai と同じパーセンテージで警告を表示するように変更。"
+        }
+      ]
+    },
+    {
+      "category": "バグ修正",
+      "items": [
+        {
+          "title": "Esc 後のメッセージ無視バグ修正",
+          "description": "`/compact`、`!` コマンド、または `/rewind` 後に Esc を押した際、Claude が次のメッセージを無視する問題を修正。"
+        },
+        {
+          "title": "`/rewind` の要約欠落バグ修正",
+          "description": "`/rewind` の \"Summarize from here\" が、以前の要約より前のメッセージを選択したときに会話の一部を失う問題を修正。"
+        },
+        {
+          "title": "長大会話のプロンプト長エラー対策",
+          "description": "大規模な `CLAUDE.md` 変更後に \"Prompt is too long\" エラーが発生し、要約が出力上限に達した際に切れる問題を修正。"
+        },
+        {
+          "title": "バックグラウンドセッション削除時のワークツリー誤削除修正",
+          "description": "`claude agents` のバックグラウンドセッション削除が、別セッションで使用中のワークツリーや未コミット変更まで削除する問題を修正。"
+        },
+        {
+          "title": "Stop 後の古いメッセージ再実行バグ修正",
+          "description": "クラウドおよびセルフホストセッションで、Stop 押下後に古いメッセージが再度実行されたり、`/loop` が自動ペース設定で止まらない問題を修正。"
+        },
+        {
+          "title": "サブエージェントの早期終了バグ修正",
+          "description": "サブエージェントが Monitor を開始した後に結果なしで終了したり、再開時にタスクを失う問題を修正。"
+        },
+        {
+          "title": "`timeout` 超過コマンドの早期停止修正",
+          "description": "`claude -p`、Agent SDK、クラウドセッションで、10 分超の `timeout` が付いたコマンドが早期に停止する問題を修正。"
+        },
+        {
+          "title": "Claude のファイル編集取り消しバグ修正",
+          "description": "Claude が書き込んだファイルの一部行だけ言及した際に、編集を取り消すことがある問題を修正。"
+        },
+        {
+          "title": "VS Code 差分編集のドロップバグ修正",
+          "description": "VS Code の diff で変更した箇所がターミナルで Yes と答えたときに失われ、別エージェントが完了したときに承認待ちの編集が拒否される問題を修正。"
+        },
+        {
+          "title": "`@` リストの添付ファイル選択バグ修正",
+          "description": "非英字・記号・スペースを含む名前で、`@` リストが誤ったファイルまたはファイルなしを添付していた問題を修正。"
+        },
+        {
+          "title": "Windows 改行ファイルでの Grep マッチ欠落修正",
+          "description": "CRLF 改行のファイルで、行末のマッチが Grep により見逃されていた問題を修正。"
+        },
+        {
+          "title": "大容量 Jupyter Notebook の読み取り失敗修正",
+          "description": "サイズが大きくて全体を読めない Jupyter Notebook の一部が読めない問題を修正。"
+        },
+        {
+          "title": "`/` メニューでの組み込みコマンド衝突修正",
+          "description": "`/login` など組み込みコマンドを選択した際に、同名スキルが実行されていた問題を修正。"
+        },
+        {
+          "title": "`/plan`/`/goal` の二重実行バグ修正",
+          "description": "`UserPromptSubmit` フックが新メッセージで割り込んだときに、`/plan` や `/goal` が二度実行される問題を修正。"
+        },
+        {
+          "title": "フォルダー `AGENTS.md` 読み取り不具合修正",
+          "description": "`/cd` 後にフォルダーの `AGENTS.md` が取得できず、サブフォルダーの `AGENTS.md` で `InstructionsLoaded` フックが発火しない問題を修正。"
+        },
+        {
+          "title": "`context: fork` スキルの成功判定バグ修正",
+          "description": "エージェントが `maxTurns` に達したときや、`general-purpose` がエージェント未ロードで走った際に、`context: fork` スキルが成功のみを報告していた問題を修正。"
+        },
+        {
+          "title": "API エラー時の誤った `/login` 提示修正",
+          "description": "API が別理由（例: IP ブロック）でリクエストを拒否したときに、Claude が誤って `/login` 実行を促す問題を修正。"
+        },
+        {
+          "title": "プロンプトキャッシュ喪失バグ修正",
+          "description": "ゲートウェイ側でモデル名が異なる場合、会話再開時に以前の思考とプロンプトキャッシュが失われていた問題を修正。"
+        },
+        {
+          "title": "MCP ツール変更検知遅延修正",
+          "description": "サーバーが `tools.listChanged` を宣言しない場合、Claude が MCP サーバーのツール変更を再接続まで認識しない問題を修正。"
+        },
+        {
+          "title": "組織の努力上限設定バグ修正",
+          "description": "`CLAUDE_CODE_EFFORT_LEVEL` が `auto`または未設定、もしくは数値であるときに、組織の `low`/`medium` 努力上限が適用されない問題を修正。"
+        },
+        {
+          "title": "Ultracode オフ時のワークフロー継続バグ修正",
+          "description": "会話がコンパクト化された後に Ultracode をオフにしても、ワークフローが起動し続ける問題を修正。"
+        },
+        {
+          "title": "浅いクローンでのブランチレビュー誤報告修正",
+          "description": "浅いクローンのブランチに対する `/code-review` が、実際には存在しない変更を報告していた問題を修正。"
+        },
+        {
+          "title": "`claude plugin eval` の API キー選択バグ修正",
+          "description": "ターミナルで `claude plugin eval` を実行した際、拒否された `ANTHROPIC_API_KEY` を使用せず、claude.ai のログイン情報を利用するように修正。"
+        },
+        {
+          "title": "起動時の余計な課金リクエスト修正",
+          "description": "`ANTHROPIC_AUTH_TOKEN` がゲートウェイ外トークンを保持していると、開始時に余計な課金リクエストが送信される問題を修正。警告は最初の返信まで待つように変更。"
+        },
+        {
+          "title": "`/desktop` の初回実行失敗修正",
+          "description": "最初のメッセージ送信前に `/desktop` を実行すると失敗する問題を修正。"
+        },
+        {
+          "title": "`/btw` のサイド質問二重実行修正",
+          "description": "`/btw` のフォーク時に `f` が質問を二度投げる問題を修正。"
+        },
+        {
+          "title": "`cp`/`sed` の権限要求バグ修正",
+          "description": "スキル、エージェント、コマンド、`--plugin-dir` フォルダー内で `cp` と `sed` が読み取りのみのファイルに対して編集権限を求めていた問題を修正。"
+        },
+        {
+          "title": "バックグラウンドセッションの二重表示修正",
+          "description": "`claude agents` が再開されたバックグラウンドセッションを二度表示し、古いセッションのエラーが `claude respawn` コマンドを示さない問題を修正。"
+        },
+        {
+          "title": "`claude purge` の失敗報告修正",
+          "description": "トランスクリプトフォルダーを読めない場合でも成功と報告していた `claude purge` が、フォルダーを一覧表示しステータス 1 で終了するように修正。"
+        },
+        {
+          "title": "フルスクリーン選択時のテキスト欠落バグ修正",
+          "description": "フルスクリーンでスクロールや端からのドラッグ、ウィンドウ縮小時に選択テキストが欠落または行が重複する問題を修正。"
+        },
+        {
+          "title": "MCP フォーム待機中のカーソルジャンプ修正",
+          "description": "MCP サーバーのフォームが待機中に、入力中にカーソルがプロンプト外へジャンプする問題を修正。"
+        },
+        {
+          "title": "モッドの浮動ボックス表示バグ修正",
+          "description": "モッドの浮動ボックスが警告やキューイングメッセージを覆い、VS Code のフルスクリーン端末でクリックが誤った行に届く問題を修正。"
+        },
+        {
+          "title": "Vertex AI のウェブ検索 400 エラー修正",
+          "description": "Claude Code がモデル ID を認識しないため、Vertex AI でウェブ検索が 400 エラーになる問題を修正。"
+        },
+        {
+          "title": "Bedrock のツールリクエストフィールド拒否バグ修正",
+          "description": "エンドポイントが `eager_input_streaming` フィールドを拒否した際に、ツール付きリクエストが失敗する問題を修正。"
+        },
+        {
+          "title": "Bitbucket SSH 経由マーケットプレイス失敗修正",
+          "description": "SSH 接続で Bitbucket のプラグインマーケットプレイスが失敗する問題を、`bitbucket.org` と `ssh.bitbucket.org` のどちらかだけ信頼しているコンピュータでも動作するように修正。"
+        },
+        {
+          "title": "Anthropic Web アドレスのプラグインマーケットプレイスエラー修正",
+          "description": "Anthropic のウェブアドレスをプラグインマーケットプレイスに追加しようとした際のエラーが、追加すべき公式マーケットプレイス名を示すように変更（anthropics/claude-code#64795）。"
+        },
+        {
+          "title": "サンドボックス内 SSH キーのシンボリックリンク問題修正",
+          "description": "`~/.ssh` やその内部ファイルがシンボリックリンク、または `allowRead` に `~` が含まれている場合でも、サンドボックス内で SSH が失敗する問題を修正。"
+        }
+      ]
+    }
+  ],
+  "translatedAt": "2026-12-12T02:17:14.020Z"
+}

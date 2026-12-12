@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-11T02:26:25.256Z",
-  "latest": "2.1.345",
+  "generatedAt": "2026-12-12T02:17:14.044Z",
+  "latest": "2.1.346",
   "versions": [
+    {
+      "version": "2.1.346",
+      "tagName": "v2.1.346",
+      "publishedAt": "2026-12-11T19:54:56Z",
+      "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+      "counts": {
+        "破壊的変更": 0,
+        "新機能": 5,
+        "改善": 2,
+        "その他": 39,
+        "バグ修正": 37
+      },
+      "hasBreakingChanges": false
+    },
     {
       "version": "2.1.345",
       "tagName": "v2.1.345",
