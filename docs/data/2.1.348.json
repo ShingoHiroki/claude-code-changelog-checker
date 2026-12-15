@@ -1,0 +1,76 @@
+{
+  "version": "2.1.348",
+  "tagName": "v2.1.348",
+  "publishedAt": "2026-12-15T20:07:02Z",
+  "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+  "counts": {
+    "破壊的変更": 0,
+    "新機能": 5,
+    "改善": 5,
+    "その他": 42,
+    "バグ修正": 52
+  },
+  "hasBreakingChanges": false,
+  "sections": [
+    {
+      "category": "新機能",
+      "items": [
+        {
+          "title": "`attachments` を `UserPromptSubmit` フックの入力に追加しました：プロンプトと共に送信される画像やドキュメントで、各画像にはファイルパスが付与されます",
+          "description": ""
+        },
+        {
+          "title": "全画面モードでテキストを選択しリンクを開くキーを追加しました：空のプロンプトで `Shift+Left` を押すと選択カーソルが表示され、`Ctrl+]` でその下のリンクを開きます",
+          "description": ""
+        },
+        {
+          "title": "`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` を追加しました：この設定が有効な場合、`claude -p` は破損した `~/.claude.json` を最新の正常なバックアップから復元し、終了しません",
+          "description": ""
+        },
+        {
+          "title": "管理フックが実行できない、タイムアウトした、または無効な JSON を返したにもかかわらず `claude -p` が続行した場合、stderr に警告を出すようにしました（Windows は端末のテキスト出力時のみ）",
+          "description": ""
+        },
+        {
+          "title": "スクリーンリーダーモードの許可プロンプトにノート欄を追加しました。オプションを選択し、Tab キーを押してください",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "改善",
+      "items": [
+        {
+          "title": "ライトテーマにおける灰色テキストと彩色された単語のコントラストを改善しました",
+          "description": ""
+        },
+        {
+          "title": "自動モードがコマンドをブロックした後のプロンプトを改善しました：パイプや `&&` を含むコマンドをセッション全体で許可できるようになり、1 回限りではなくなりました",
+          "description": ""
+        },
+        {
+          "title": "`claude -p` と `dontAsk` モードを改善しました：許可ルールでプログラムは許可されても `xargs` 経由でない場合、Claude は諦めずにプログラムを直接実行します",
+          "description": ""
+        },
+        {
+          "title": "多数のプラグインスキルを持つセッションの起動時間を改善しました。特に遅いディスク上で顕著です",
+          "description": ""
+        },
+        {
+          "title": "デスクトップとウェブ上の Remote Control およびクラウドセッションを改善しました：ブランチがベースからどれだけ遅れているか、プルリクエストに新しいコミットがあるかを表示します",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "その他",
+      "items": [
+        {
+          "title": "Windows: Git Bash コマンドで直接入力されたホームフォルダーの `rm` を拒否",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "translatedAt": "2026-12-15T22:46:43.092Z"
+}
