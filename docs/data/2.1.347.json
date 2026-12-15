@@ -1,0 +1,188 @@
+{
+  "version": "2.1.347",
+  "tagName": "v2.1.347",
+  "publishedAt": "2026-12-14T19:55:28Z",
+  "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+  "counts": {
+    "破壊的変更": 0,
+    "新機能": 13,
+    "改善": 5,
+    "その他": 54,
+    "バグ修正": 37
+  },
+  "hasBreakingChanges": false,
+  "sections": [
+    {
+      "category": "新機能",
+      "items": [
+        {
+          "title": "有料Claudeプランでベータ版の `/eval-builder` を追加しました。過去のプルリクエストに対して `/code-review` をテストし、`REVIEW.md` の変更が効果的か確認できます",
+          "description": ""
+        },
+        {
+          "title": "自動モードでブロックされたアクションを許可するプロンプトを追加しました。Claudeがそれなしで停止したときに表示されます。端末でコマンドに対しては `ctrl+x y` で常に許可、`ctrl+x o` で一度だけ許可できます",
+          "description": ""
+        },
+        {
+          "title": "VS Code とバックグラウンドセッションで、会話が開始時とは異なるアカウントまたは組織に続く場合にプロンプトを追加しました（ロールアウト中）",
+          "description": ""
+        },
+        {
+          "title": "macOS、Linux、WSL でホームフォルダーやディスク全体、トップレベルのシステムフォルダーへの `rm` をスクリプト内でも拒否するチェックを追加しました。自己ホストランナーや一時的な設定フォルダーでは適用されません",
+          "description": ""
+        },
+        {
+          "title": "APIキーまたはConsoleアカウントでサインインしているユーザー向けに `/desktop` と `claude --desktop` を追加しました。`/desktop` はセッションをClaude Desktopにコピーする前に確認します",
+          "description": ""
+        },
+        {
+          "title": "デバイス管理を介した企業サインインを追加しました。管理設定で `inferenceIdpOidc` と `ANTHROPIC_BASE_URL` を設定し、ユーザーは ID プロバイダー経由でサインインでき、`apiKeyHelper` スクリプトは不要です",
+          "description": ""
+        },
+        {
+          "title": "Bedrock、Vertex、Foundry などのクラウド上で MCP サーバーからのスキル（ベータ）を追加しました。管理設定で `disableDirectMcpSkills` を `false` に設定した場合に利用可能で、`claude -p` では使用できません",
+          "description": ""
+        },
+        {
+          "title": "フォークや VS Code、Claude Desktop のサブエージェント、Bedrock、Vertex、Foundry の両アプリで MCP タスク（長時間実行ツール呼び出し）を追加しました。`CLAUDE_CODE_DISABLE_MCP_TASKS=1` で無効化できます",
+          "description": ""
+        },
+        {
+          "title": "Enterprise Admin Console のサインインが期限切れになる 7 日前に警告を追加しました：起動時、`claude -p` の stderr、`claude auth status` の日付表示で通知します",
+          "description": ""
+        },
+        {
+          "title": "OpenTelemetry の HTTP エクスポートでコレクタに到達できない場合のリトライを追加し、エンドポイントで IPv6 アドレスと `user:password@` の形式をサポートしました",
+          "description": ""
+        },
+        {
+          "title": "Claude の Artifact ツールに検索機能を追加し、タイトルでアーティファクトを検索できるようにしました",
+          "description": ""
+        },
+        {
+          "title": "プラグインマーケットプレイスを削除する、または `claude plugin prune` 実行時にプラグインの保存されたオプションやシークレットが削除できない場合の警告を追加しました",
+          "description": ""
+        },
+        {
+          "title": "`/logout` と `claude auth logout` に、取り消しできなかった MCP サーバーログイン名を示す警告を追加しました",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "改善",
+      "items": [
+        {
+          "title": "Bedrock、Google Cloud、Claude アプリのゲートウェイで `/effort` と `ultrathink` を改善しました：新しいモデルでは effort を変更してもプロンプトキャッシュが保持され、`ultrathink` は xhigh で実行されます",
+          "description": ""
+        },
+        {
+          "title": "Bedrock、Vertex、Foundry、テレメトリ無効時の読み取り機能を改善しました：Claude は @ メンションされた短い PDF を開き、長い PDF の最初の 10 ページを読み取り、同時に最大 500 ファイルを検索します",
+          "description": ""
+        },
+        {
+          "title": "Bedrock、Vertex、Foundry、テレメトリ無効時のコンパクションを改善しました：Claude は短縮されたスキルを把握し、再度ロードできるようになります",
+          "description": ""
+        },
+        {
+          "title": "全画面モードでのマウス操作を改善しました：スクロールバー、パネルの閉じるボタン、スライダー矢印がクリックしやすくなります",
+          "description": ""
+        },
+        {
+          "title": "スクリーンリーダーモードを改善しました：見出しや引用が何かを語り、`/` と `@` が提案数を知らせ、macOS ターミナルの VoiceOver が各返信を完了後に読み上げます",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "その他",
+      "items": [
+        {
+          "title": "macOS：ワイルドカード `Read` 拒否ルールが設定されたネットワークおよびクラウドドライブ上で、サンドボックス化されたコマンドの起動に数分かかっていた問題を修正しました（2.1.346 でのリグレッション）",
+          "description": ""
+        },
+        {
+          "title": "Linux：seccomp プロファイルが `personality` システムコールをブロックするために起動時に Claude Code がクラッシュしていた問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Remote Control：Claude が開始する前に Stop を押したメッセージが実行されていた問題、および自動モードのプロンプト待ちの間に Claude Desktop と VS Code のセッションがアイドル状態と表示されていた問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Windows：Astrill VPN がインストールされていると起動時にクラッシュする問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Windows：フォルダーやファイルリンクが見えないエクスプローラーウィンドウで開く問題を修正しました",
+          "description": ""
+        },
+        {
+          "title": "Windows：マップされたネットワークドライブ上のプロジェクトの起動時間を改善しました",
+          "description": ""
+        },
+        {
+          "title": "変更（破壊的）`CLAUDE_CONFIG_DIR`：設定されていると `~/.claude` の指示が読み込まれなくなります。維持するには、その `CLAUDE.md` に `@~/.claude/CLAUDE.md` を追加し、`rules` を `~/.claude/rules` にリンクしてください",
+          "description": ""
+        },
+        {
+          "title": "変更（破壊的）TLS：証明機関としてマークされていない、または別の用途に限定された信頼できるルート・中間証明書を拒否するようにしました。証明書を再発行し、古いコピーを削除してください",
+          "description": ""
+        },
+        {
+          "title": "変更（破壊的）Bash の許可ルール（例：`Bash(rm *)`、`Bash(sed *)`）が `xargs` で実行される際に対象外となります。これらは現在質問されるか、`claude -p` で拒否されます",
+          "description": ""
+        },
+        {
+          "title": "変更（破壊的）Agent SDK アプリと Claude Code の GitHub Actions：`$` や括弧などシェル構文を含む読み取り専用 Bash コマンドは、アプリの権限または `Bash` 許可ルールが必要になります",
+          "description": ""
+        },
+        {
+          "title": "プランモードを変更し、目的が不明確な場合に計画前により頻繁に確認するようにしました",
+          "description": ""
+        },
+        {
+          "title": "`/remote-control <message>` を、リモートコントロールを有効にしてメッセージを Claude に送るコマンドに変更しました。セッション名を付けるには `/rename` を使用します。`/remote-control off` でオフにできます",
+          "description": ""
+        },
+        {
+          "title": "`claude remote-control --only-plugins claude-science` を変更：root は `--dangerously-skip-sandbox` を付けて使用でき、ジョブスケジューラがある場合は GPU について質問し、ほとんどの更新では質問が省かれます",
+          "description": ""
+        },
+        {
+          "title": "スキルやコマンドで、`ID$1` のように 1〜2 文字の大文字の後に続く `$N` がそのまま保持されるように変更しました。代わりに `$ARGUMENTS[1]` を使用してください",
+          "description": ""
+        },
+        {
+          "title": "`/logout` と `claude auth logout` が、可能な限り MCP サーバーに最近使用したログインの取り消しを依頼するように変更しました。一部のサーバーは他のコンピュータでもサインアウトします",
+          "description": ""
+        },
+        {
+          "title": "ターゲットなしの `/code-review` は、Graphite または git-town スタックの現在のブランチのみをレビューするよう変更しました。全体を対象にするには `/code-review origin/main...HEAD plus uncommitted changes` を使用してください",
+          "description": ""
+        },
+        {
+          "title": "`/code-review` の結果を変更：セキュリティや `REVIEW.md` に関するものはラベル付けされ、\"Important\" ラベルは削除されました。ラベルがない結果はすべて重要とみなされます",
+          "description": ""
+        },
+        {
+          "title": "ゲートウェイ背後や Bedrock、Vertex、Foundry での説明のない 400 エラーからの回復方法を変更しました：Claude Code が一度リトライし、失敗した場合は `/clear` までオプション API 機能をオフにします",
+          "description": ""
+        },
+        {
+          "title": "Bedrock、Google Cloud、Claude アプリのゲートウェイリクエストに追加のベータヘッダーを付加するよう変更しました。プロキシが拒否した場合は通すか、`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` で全て削除してください",
+          "description": ""
+        },
+        {
+          "title": "カスタムベース URL、ゲートウェイ、Bedrock、Vertex、Foundry での最初の応答待ち時間を 5〜6 分から 5 分に変更しました。長く待ちたい場合は `CLAUDE_STREAM_IDLE_TIMEOUT_MS` を上げてください",
+          "description": ""
+        },
+        {
+          "title": "Fixed messages from a channel (`--channels",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "translatedAt": "2026-12-15T06:20:47.606Z"
+}
