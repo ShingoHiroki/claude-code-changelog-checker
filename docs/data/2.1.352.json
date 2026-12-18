@@ -1,0 +1,241 @@
+{
+  "version": "2.1.352",
+  "tagName": "v2.1.352",
+  "publishedAt": "2026-12-17T18:35:15Z",
+  "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+  "counts": {
+    "破壊的変更": 1,
+    "新機能": 10,
+    "改善": 6,
+    "その他": 39,
+    "バグ修正": 56
+  },
+  "hasBreakingChanges": true,
+  "sections": [
+    {
+      "category": "破壊的変更",
+      "items": [
+        {
+          "title": "実験的な `CLAUDE_CODE_ENABLE_XAA` サインインを MCP サーバー（`claude mcp xaa`, `--xaa`, `oauth.xaa`, `xaaIdp`）向けに削除しました。これらのサーバーは現在 `/mcp` で通常の OAuth サインインを使用します",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "新機能",
+      "items": [
+        {
+          "title": "`/code-review --stack` を追加し、ブランチとそのスタック上のブランチを一度にレビューでき、結果はブランチごとにまとめられます。`--comment` を使用すると、各結果が対象ブランチのプルリクエストに送られます",
+          "description": ""
+        },
+        {
+          "title": "MCP ツールのパラメータ（例: `mcp__github__create_pull_request(repo:acme*)`）に対する deny と ask ルールを設定ファイルでサポートしました",
+          "description": ""
+        },
+        {
+          "title": "`pluginRedirects` 管理設定を追加：組織がプラグイン利用者を管理するマーケットプレイス内の検証済みコピーへ移行でき、プラグインの有効状態と非機密オプションを保持します",
+          "description": ""
+        },
+        {
+          "title": "`/diff` にタブを追加し、セッションのリポジトリ（`/add-dir` で追加したものなど）を表示できるようにし、複数リポジトリを含むフォルダーから開始したセッションでも `/diff` が機能します",
+          "description": ""
+        },
+        {
+          "title": "macOS でサンドボックス化されたコマンドが特定のローカルポートに接続できるよう、`sandbox.network.allowLocalPorts` を追加しました",
+          "description": ""
+        },
+        {
+          "title": "Google Cloud（Anthropic 管理）の Claude モデルに対し、Opus 5.5 と最新の Fable で `/fast`（高速モード）を追加しました（Claude Desktop 除く）。拒否された場合は標準速度にフォールバックします",
+          "description": ""
+        },
+        {
+          "title": "`OTEL_LOG_TOOL_NAMES` を追加し、OpenTelemetry の `skill_activated` および `plugin_loaded` イベントでツール入力なしで MCP、スキル、プラグイン名を記録できるようにしました",
+          "description": ""
+        },
+        {
+          "title": "Rust 用の `/claude-api` スキルを追加：Rust プロジェクトでは、Claude が cURL の提案ではなく Anthropic SDK for Rust を使用します",
+          "description": ""
+        },
+        {
+          "title": "起動時に `CLAUDE_CONFIG_DIR` が `~` で始まる場合の警告を追加しました。`~` は展開されないため、各プロジェクトが独自の設定フォルダーを持ちます",
+          "description": ""
+        },
+        {
+          "title": "macOS のファイル監視サービスが過剰にメモリを使用したり、シェルがスタートアップファイルなしでも遅く起動したりする場合に、`/doctor` と `claude doctor` が警告を出すようにしました",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "改善",
+      "items": [
+        {
+          "title": "最近の macOS バージョンで、端末にテキスト貼り付けした際にセッションが終了してしまう問題の信頼性を向上させました",
+          "description": ""
+        },
+        {
+          "title": "Claude アプリゲートウェイ背後の `/model` を改善し、ゲートウェイが提供する Opus、Sonnet、Haiku のバージョンを表示できるようにしました",
+          "description": ""
+        },
+        {
+          "title": "`/mcp` を改善し、プロジェクトの `.mcp.json` サーバーで承認待ちまたは拒否されたものを一覧表示し、対処方法も併せて示します",
+          "description": ""
+        },
+        {
+          "title": "Bedrock、Vertex、Foundry、ゲートウェイのオートモードを改善し、サブエージェントの安全性チェックが最近のメッセージを参照するようにしました",
+          "description": ""
+        },
+        {
+          "title": "macOS と Linux のサンドボックスで Node の `fetch` と `https` を改善：許可されたホストに到達できない場合、Claude に `NODE_USE_ENV_PROXY=1` でリトライさせ、サンドボックスの自動許可が受け入れます",
+          "description": ""
+        },
+        {
+          "title": "Claude アプリゲートウェイのデフォルトを更新：古い Opus または Sonnet を使用し続けたい場合は、`ANTHROPIC_DEFAULT_OPUS_MODEL` または `ANTHROPIC_DEFAULT_SONNET_MODEL` を設定してください",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "その他",
+      "items": [
+        {
+          "title": "Windows: アンチウイルス、バックアップ、同期ソフトが一時的にトランスクリプトファイルをロックした際に、会話履歴がメッセージを失う問題を修正",
+          "description": ""
+        },
+        {
+          "title": "Windows: モニターや `npm run` が停止した後に、`tail`、`grep`、開発サーバーなどのプログラムが実行し続けていた問題を修正",
+          "description": ""
+        },
+        {
+          "title": "Windows: 作業ディレクトリ以下のフォルダーを検索した際に、`src/*.ts` などのパターンで Glob と Grep が何も見つからない問題を修正",
+          "description": ""
+        },
+        {
+          "title": "Windows: 背景セッションを開いた後、ウィンドウをリサイズするまで各行の列が左に1つずつずれる問題を修正",
+          "description": ""
+        },
+        {
+          "title": "Windows: Grep と Glob の速度を検索プロセスを1つ再利用することで向上させました（Bedrock、Vertex、Foundry でも適用）。オプトアウトする場合は、`PATH` 上の `rg` と共に `USE_BUILTIN_RIPGREP=0` を設定してください",
+          "description": ""
+        },
+        {
+          "title": "`claude -p` と VS Code の `/code-review` を、Opus 5.5 および最大努力以下の Fable で、見逃したバグを探し軽微な指摘を非表示にするよう変更しました。`--include-nits` または `--include-pre-existing` を指定すると表示されます",
+          "description": ""
+        },
+        {
+          "title": "オートモードで、安全チェックがフラグを付けた再帰的削除を、たとえ ask ルールでカバーされていてもブロックするよう変更しました。ブロックされたコマンドを許可でき、その際にルールのプロンプトがリトライを許可した後に表示されます",
+          "description": ""
+        },
+        {
+          "title": "Terminal.app、Ghostty、Rex のフルスクリーンスクロール加速をデフォルトでオフに変更しました。再度有効にするには `wheelScrollAccelerationEnabled` を `true` に設定してください",
+          "description": ""
+        },
+        {
+          "title": "1 分以上経過したコマンドが、Bedrock、Vertex、Foundry、またはテレメトリがオフの場合（`claude -p` やセルフホストランナーでは除外）にサブエージェントからメッセージがあるとバックグラウンドに移動するよう変更しました",
+          "description": ""
+        },
+        {
+          "title": "この方法でバックグラウンドに移されたコマンドに対して、`PostToolUse` フックが出力なしの空の成功状態になるよう変更しました。`CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` を設定するとこの挙動を回避できますが、すべてのバックグラウンドタスクが無効になります",
+          "description": ""
+        },
+        {
+          "title": "カスタム証明書または TLS 設定を使用した Pro、Max、Ultra セッションで、一部のモデルリクエストが `/v1/messages/` 配下のパスを使用するよう変更しました。プロキシルールは `/v1/messages` プレフィックスに合わせてください",
+          "description": ""
+        },
+        {
+          "title": "近日（2027年1月5日以降）に、プロキシまたはカスタム CA の背後にあるすべての有料サブスクリプションが、一部のリクエストを `/v1/messages/` 配下に送信するようになります。プロキシルールは `/v1/messages` プレフィックスに合わせてください",
+          "description": ""
+        },
+        {
+          "title": "Remote Control、VS Code、Claude Desktop セッションにおいて、MCP サーバーからのイベント購読が 30 分で自動的に終了しなくなるよう変更しました",
+          "description": ""
+        },
+        {
+          "title": "`claude remote-control` と `claude ultrareview` のフォルダー信頼質問を、デフォルトで No が選択されたメニュー形式に変更しました",
+          "description": ""
+        },
+        {
+          "title": "`claude plugin list --json` が、他のプラグインサーバーと同様に、プラグインの `.mcpb` または `.dxt` サーバーに対して `${user_config.*}` プレースホルダーを表示するよう変更しました",
+          "description": ""
+        },
+        {
+          "title": "Artifact ツールが、ページとファイルの最大サイズを 23 MiB から 32 MiB に拡張しました",
+          "description": ""
+        },
+        {
+          "title": "Claude Desktop のサードパーティプロバイダー向け Claude タブでの auto-compact を、Sonnet 5.5 と Haiku 5.5 では 500K ウィンドウ（以前は 1M）に変更しました。管理者は `autoCompactWindow` で調整可能です",
+          "description": ""
+        },
+        {
+          "title": "Self-hosted runner: 壊れた `managed-mcp.json`、無効な管理設定、`settings.json` の `mcpServers`（無視されます）、および失敗またはサインインが必要なホストの MCP サーバーに対してログ警告を追加しました",
+          "description": ""
+        },
+        {
+          "title": "Self-hosted runner: ログテキストを変更（破壊的）したため、アラートを更新してください。`may be severed` と `NOT reaching the child` は削除され、`NOT delivered` または `never acked` を含む `WARNING` 行を確認してください",
+          "description": ""
+        },
+        {
+          "title": "Self-hosted runner: ワークスペース信頼を伴う `EnterWorktree` を変更（破壊的）し、セッション開始時に含まれていないサブモジュールやリポジトリを拒否するようにしました。代わりに `cd` を使用するか、ラッパーに `--add-dir <path>` を追加してください",
+          "description": ""
+        },
+        {
+          "title": "[VSCode] サインイン期限が切れる 3 日前に警告を表示し、再サインインへのリンクを提供しました",
+          "description": ""
+        },
+        {
+          "title": "[VSCode] ヘブライ語やアラビア語などの方向マーク付きテキストの提案編集を変更した後に発生していた「string not found」エラーを修正（2.1.349 での回帰）",
+          "description": ""
+        },
+        {
+          "title": "[VSCode] 別セッションで別モードを選択した後にリロードまたは再オープンした際、セッションが Manual モードを抜けてしまう問題を修正",
+          "description": ""
+        },
+        {
+          "title": "[VSCode] Search から開いた提案編集の残りタブに入力したコードが保存時に失われる問題を修正。そのタブは現在読み取り専用です",
+          "description": ""
+        },
+        {
+          "title": "[VSCode] Claude Code のターミナルタブをクリックし、Diff タブを閉じて Save を選択した際、提案編集が拒否され自分の変更が失われる問題を修正",
+          "description": ""
+        },
+        {
+          "title": "[VSCode] Claude Code 起動中にウィンドウがリロードされた際にいくつかのプロンプトが失われ、\"stopped responding\" 通知が未送信テキストを隠す問題を修正",
+          "description": ""
+        },
+        {
+          "title": "[VSCode] 使用量制限で停止したチャットが、ウィンドウリロード後に自動でターンを開始してしまう問題を修正",
+          "description": ""
+        },
+        {
+          "title": "[VSCode] 特定の他の拡張機能がインストールされているときに、\"toUpperCase is not a function\" エラーでチャット開始が失敗する問題を修正（anthropics/claude-code#116393）",
+          "description": ""
+        },
+        {
+          "title": "[VSCode] リモートウィンドウを最小化した後に、誤った「Diffs didn't load」警告とツール呼び出し時の誤ったプラグイン警告が表示される問題を修正",
+          "description": ""
+        },
+        {
+          "title": "[Claude Code on the web] クラウドセッション用に選択した GitHub リポジトリが、あなたの GitHub アカウントでアクセスまたはプッシュできない可能性がある場合に警告を表示するよう追加しました",
+          "description": ""
+        },
+        {
+          "title": "[Claude Code on the web] 一部の Team および Enterprise メンバー向けに、GitHub 接続なしで続行できなかったクラウドセッション設定の GitHub ステップに「Skip for now」ボタンを追加しました",
+          "description": ""
+        },
+        {
+          "title": "[Claude Code on the web] アイドル状態で停止したクラウドセッションで、メッセージ編集、Rewind、サイドチャットが頻繁に失敗していた問題を修正。現在は通常セッションを再開します",
+          "description": ""
+        },
+        {
+          "title": "[Claude Code on the web] 最初のクローンが中断された場合にリポジトリが欠如した状態でクラウドセッションが開始される問題を修正。セッションは通常再度クローンを試みます",
+          "description": ""
+        },
+        {
+          "title": "[Claude Code on the web] 入力",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "translatedAt": "2026-12-18T02:01:22.589Z"
+}
