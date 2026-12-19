@@ -1,0 +1,342 @@
+{
+  "version": "2.1.353",
+  "tagName": "v2.1.353",
+  "publishedAt": "2026-12-18T20:34:55Z",
+  "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+  "counts": {
+    "破壊的変更": 1,
+    "新機能": 8,
+    "改善": 7,
+    "その他": 50,
+    "バグ修正": 71
+  },
+  "hasBreakingChanges": true,
+  "sections": [
+    {
+      "category": "破壊的変更",
+      "items": [
+        {
+          "title": "自動モード切替時の長い通知を削除",
+          "description": "ターミナルで自動モードに初めて切り替える際に表示されていた長い通知が削除されました。"
+        }
+      ]
+    },
+    {
+      "category": "新機能",
+      "items": [
+        {
+          "title": "`earlier_results` オプション追加",
+          "description": "`claude -p --output-format json` に `earlier_results` を追加。背景作業が別ターンで開始されたときの以前のターンの回答が含まれます。"
+        },
+        {
+          "title": "`ctrl+x d` でブロックサイト/コマンドを拒否",
+          "description": "`ctrl+x d` を使用してブロックされたサイトやコマンドを拒否し、次のプロンプトへ進めます。"
+        },
+        {
+          "title": "画像サムネイル表示",
+          "description": "Ghostty と kitty の全画面トランスクリプトに画像サムネイルを追加（サードパーティ提供元除外）。クリックで拡大、`CLAUDE_CODE_IMAGE_THUMBNAILS=0` で無効化可能。"
+        },
+        {
+          "title": "リンク先アドレスのツールチップ",
+          "description": "全画面表示でリンクにマウスオーバーするとアドレスをツールチップで表示（サードパーティ除外）。"
+        },
+        {
+          "title": "ボタン・リンク上のハンドポインタ",
+          "description": "Ghostty、kitty、foot の全画面でボタンやリンク上に手形ポインタを表示（サードパーティ除外）。"
+        },
+        {
+          "title": "Claude Opus 4.1 のリタイア警告追加",
+          "description": "Bedrock で 2027年1月8日、Vertex で 2026年9月14日にリタイアする Claude Opus 4.1 の警告を追加。`/model` で切り替え可能。"
+        },
+        {
+          "title": "`claude doctor` に Chrome 用 Claude セクション追加",
+          "description": "組織のポリシーで無効化されている場合に表示し、ポリシーキー名を示します。"
+        },
+        {
+          "title": "macOS/Linux の `claude doctor` 警告強化",
+          "description": "Windows スタイルのサンドボックスパスや `sandbox.enabled: false` が設定されている場合に警告を出します。"
+        }
+      ]
+    },
+    {
+      "category": "改善",
+      "items": [
+        {
+          "title": "Bash パーミッションプロンプトの改善",
+          "description": "`rm -r` など相対パスの単独コマンドで実行フォルダを表示するようにしました。"
+        },
+        {
+          "title": "自動モードブロック後のプロンプト改善",
+          "description": "コマンドの説明がClaudeから表示され、ブロック理由がある場合にのみ表示されます。"
+        },
+        {
+          "title": "ワークフローの再開改善",
+          "description": "クラウドとリモートコントロールセッションで再起動後に自動で続行し、再開時に完了済みエージェントが順序外で再実行されなくなります。"
+        },
+        {
+          "title": "auto-compact の改善",
+          "description": "Bedrock、Vertex、Foundry で、コードや非英語テキストで遅れて開始する問題を解消し、テレメトリオフ時もメッセージを即時に読み上げます。"
+        },
+        {
+          "title": "`claude --resume` の改善",
+          "description": "デスクトップアプリで使用したセッションのノートが Claude への1行メッセージとして扱われ、ユーザーのメッセージとしては表示されません。"
+        },
+        {
+          "title": "ターン中の CPU 使用率改善",
+          "description": "特に多数のパーミッションルールがある場合の CPU 使用率が改善されました。"
+        },
+        {
+          "title": "`/claude-api` スキルの拡充",
+          "description": "C# の Managed Agents、Ruby と Rust のバッチ・ファイル向けガイド、現在の Anthropic SDK に合わせたコードと組み込みヘルパーを追加しました。"
+        }
+      ]
+    },
+    {
+      "category": "その他",
+      "items": [
+        {
+          "title": "MCP サーバーからのスキルが一般利用可能に",
+          "description": "MCP サーバーから提供されるスキルが一般利用可能になりました。"
+        },
+        {
+          "title": "`$.mcp.call` の `asApp` オプション追加",
+          "description": "`$.mcp.call` に `{ asApp: true }` オプションを追加し、`_meta.ui.visibility: [\"app\"]` でマークされた app‑only ツールを呼び出せます。これらはモデルから隠れます。"
+        },
+        {
+          "title": "`TaskUpdate` のブロック警告修正",
+          "description": "エージェントがまだブロック中のタスクを請け負ったときに `TaskUpdate` が警告を出さない不具合を修正しました (anthropics/claude-code#101029)。"
+        },
+        {
+          "title": "テーマ設定の即時適用修正",
+          "description": "`$.config.set` で設定したテーマが再起動まで適用されなかった問題を修正し、`$.config.list()` にもすぐ反映されるようにしました (anthropics/claude-code#102379)。"
+        },
+        {
+          "title": "`$.mcp.call` の構造化コンテンツ保持修正",
+          "description": "フックがリダクトできない場合に `structuredContent`、`_meta`、長い結果が失われていた問題を修正しました (anthropics/claude-code#115958)。"
+        },
+        {
+          "title": "リモートコントロールのコマンド応答タイミング修正",
+          "description": "/usage、/goal、/rename などの端末セッションへ送られたコマンドの回答が、Claude の処理が終了した後にしか表示されなかった問題を修正しました。"
+        },
+        {
+          "title": "テレメトリオフ時のリアルタイム返信修正",
+          "description": "テレメトリがオフ (`DISABLE_TELEMETRY` または `DO_NOT_TRACK`) のとき、Claude が書き込み中に返信が表示されず、完了後に一度だけ表示されていた問題を修正しました。"
+        },
+        {
+          "title": "リモートコントロール接続後のブロックプロンプト同期修正",
+          "description": "リモートコントロールが後から接続した際に、ブロックされたサイトやコマンドのプロンプトが他デバイスに届かない、またはセッション再開後も残り続ける問題を修正しました。"
+        },
+        {
+          "title": "Git リポジトリでのスクリプト停止後のファイル移動バグ修正",
+          "description": "スローレポジトリでコマンド停止直後にスクリプトがファイルを移動できないケースを修正しました（2.1.348 でのリグレッション）。"
+        },
+        {
+          "title": "`x-api-key` ヘッダー設定変更",
+          "description": "`ANTHROPIC_AUTH_TOKEN` とカスタム `ANTHROPIC_BASE_URL` を使用するリクエストでは、`x-api-key` が自動設定されなくなり、`ANTHROPIC_API_KEY`、`apiKeyHelper`、またはカスタムヘッダーで明示的に設定する必要があります。プロキシが 401 を返す場合は設定してください。"
+        },
+        {
+          "title": "自動モードでのブロックルール表示変更",
+          "description": "自動モードが各プロバイダーで設定 (`permissions.deny`、`autoMode.soft_deny`、`autoMode.hard_deny`) のブロックルールを Claude に表示するようになり、ブロック頻度が低減します。"
+        },
+        {
+          "title": "MCP サインインフロー変更",
+          "description": "Claude が提供するリンクからのサインインをやめ、ブラウザで完了した後に Claude Code が確認を求めるフローに変更しました（No がデフォルト選択）。質問できないセッションは `/mcp` に送られます。"
+        },
+        {
+          "title": "フォルダ信頼ダイアログの簡素化",
+          "description": "起動時のフォルダ信頼ダイアログが、信頼対象のフォルダ／リポジトリと警告1つ、ドキュメントリンクのみを表示するように変更し、ルールやフック、設定ファイルの一覧は省きました。"
+        },
+        {
+          "title": "サンドボックスブロックサイトのプロンプト表示変更",
+          "description": "サンドボックスがブロックしたサイトのプロンプトが、ブロック呼び出しの下に2行の短文で表示され、許可したサイトは緑線で確認できます。"
+        },
+        {
+          "title": "「常に許可」ルールの即時適用変更",
+          "description": "`/permissions` でルールを削除すると、フォアグラウンドセッションで再起動なしにそのサイトの「常に許可」状態が終了します。"
+        },
+        {
+          "title": "`/background` のネットワーク喪失確認変更",
+          "description": "ネットワークアクセスを失う可能性があるサンドボックスコマンドが走っている場合、`/background` が先に確認を求めます。"
+        },
+        {
+          "title": "Web フェッチの表示方法変更",
+          "description": "Web フェッチはプロンプト下にサブエージェント行や \"Message from @web-fetch\" 行を出さず、単一のツール呼び出しとして表示されます。"
+        },
+        {
+          "title": "Mac の Reduce Motion 設定へのアニメーション対応",
+          "description": "Mac の「Reduce Motion」設定がオンの場合、ほとんどのアニメーションが止まります。再度アニメーションを有効にするには `/config` で \"Reduce motion\" をオフにしてください。"
+        },
+        {
+          "title": "ダイアログ表示時のトランスクリプト暗転変更",
+          "description": "`/model` などのダイアログ表示時に、サードパーティプロバイダーを除き全画面トランスクリプトが暗くなります。`CLAUDE_CODE_DIM_BEHIND_DIALOGS=0` で無効化可能。"
+        },
+        {
+          "title": "不可視文字の表示変更",
+          "description": "不可視文字が `U+` コードで表示され、コピー時にも含まれます（サードパーティ除外）。`CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS=0` で無効化可能。"
+        },
+        {
+          "title": "デスクトップ通知の内容変更",
+          "description": "ほとんどの claude.ai アカウントでデスクトップ通知がセッション名と Claude の返信開始部分を表示するようになりました。通知プレビューを非表示にするには `/config` の \"Show previews in local notifications\" をオフにしてください。"
+        },
+        {
+          "title": "設定優先順位の変更",
+          "description": "`disableAllHooks`、`disableSkillShellExecution`、`\"skipWebFetchPreflight\": false` がプロジェクトの `.claude/settings.json` よりもユーザー設定で優先されますが、`settings.local.json` には劣ります。"
+        },
+        {
+          "title": "`mcp_tool` フックの失敗時挙動変更",
+          "description": "サーバー接続やセッションが失われた場合、`mcp_tool` フックが保護対象のアクションをブロックすることがあります。`\"onFailure\": \"continue\"` を設定するとアクションが続行します。"
+        },
+        {
+          "title": "ゲートウェイ管理設定変更時の承認要求",
+          "description": "ゲートウェイの管理設定で `sandbox.autoAllowBashIfSandboxed` が有効になると、Claude Code が承認を求めます。"
+        },
+        {
+          "title": "`claude plugin disable --all` の挙動変更",
+          "description": "デフォルトでオンになっている組み込みプラグインは無効化の対象から除外されます。以前の実行でオフにした場合は `claude plugin enable cc-plugin-<name>@builtin` で再度有効化してください。"
+        },
+        {
+          "title": "ネイティブインストールのバージョン固定変更",
+          "description": "2027年1月6日以降、リリースチャネルが 2.1.353 より前のリリースに戻っても、インストール済みのバージョンは保持されます。`claude install <version>` で別バージョンをインストール可能です。"
+        },
+        {
+          "title": "自己ホストランナー：Claude Tag 設定サポート追加",
+          "description": "自己ホスト環境で `claude self-hosted-agent-proxy` を通じた Claude Tag 設定をサポート（パブリックベータ、Linux）。"
+        },
+        {
+          "title": "自己ホストランナー：`--hide-token-from-sandbox` オプション追加",
+          "description": "Windows 以外で、Bash サンドボックス内のコマンドにセッショントークンの代替を提供します。"
+        },
+        {
+          "title": "自己ホストランナー：古いモデルへの自動モードセッション移行バグ修正",
+          "description": "安全性チェックで 403 を返すゲートウェイの背後にある古いモデルへ自動モードセッションが移行する問題を修正（2.1.352 のリグレッション）。"
+        },
+        {
+          "title": "自己ホストランナー：git 読み取りのブレイク変更",
+          "description": "作業スペース信頼なしで git が分割インデックスを使用すると失敗するように変更。`git update-index --no-split-index` で解除可能。また、サブモジュール検索も拒否します。（破壊的変更）"
+        },
+        {
+          "title": "VSCode：プラグインインストールコマンド追加",
+          "description": "`/plugin install <plugin>@<marketplace>` と `/plugin install <plugin> --marketplace <source>` を追加し、プラグインのインストール手順を開きます。"
+        },
+        {
+          "title": "VSCode：MCP サーバーと SessionStart フックの多重起動バグ修正",
+          "description": "ログイン期限切れ後にウィンドウが開くと、MCP サーバーと SessionStart フックが 1 分ごとに再実行される問題を修正しました。"
+        },
+        {
+          "title": "VSCode：Opus 4.8 未満モデルでの編集繰り返しバグ修正",
+          "description": "エディタエラーで編集が二重に適用される問題を修正しました（2.1.337 のリグレッション）。"
+        },
+        {
+          "title": "VSCode：提案変更の部分的受諾バグ修正",
+          "description": "受諾直後に残りの変更がファイルに書き込まれる問題を修正しました。"
+        },
+        {
+          "title": "VSCode：提案差分の逆適用バグ修正",
+          "description": "遅いリモート接続時に、受諾した差分が元に戻るように見える問題と、チェックマークで受諾後にプロンプトが残り続ける問題を修正しました。"
+        },
+        {
+          "title": "VSCode：`rm` コマンドから除外されたファイル削除バグ修正",
+          "description": "パーミッションプロンプトで `rm` から除外したファイルを再度削除しようとする問題を修正しました。"
+        },
+        {
+          "title": "VSCode：未保存変更の認識バグ修正",
+          "description": "ファイルに未保存変更がある場合、Claude がそれを認識せずに読んでしまう問題を修正しました（Autosave オフ時を含む）。"
+        },
+        {
+          "title": "VSCode：手動セッションのモード切替バグ修正",
+          "description": "プランニング中やスラッシュコマンドのみ保持中に別モードで再開される問題と、Shift+Tab の速押しで新規セッションの開始モードが変わる問題を修正しました。"
+        },
+        {
+          "title": "VSCode：メッセージボックス削除行の復帰バグ修正",
+          "description": "メッセージボックスから削除した行がリロード後に復帰する問題と、フックでブロックされた別のプロンプトが再度 Claude に送られる問題を修正しました。"
+        },
+        {
+          "title": "VSCode：辞書入力のサインインバグ修正",
+          "description": "別タブやターミナルでサインイン後、再度ターミナルからサインインするとサインイン画面が残り続ける問題を修正しました。"
+        },
+        {
+          "title": "VSCode：カラーカスタマイズの新ルックバグ修正",
+          "description": "`workbench.colorCustomizations` の `foreground` と `textPreformat.foreground` が新ルックで無視されていた問題を修正しました（anthropics/claude-code#118110）。"
+        },
+        {
+          "title": "VSCode：ブロックサイト質問表示位置変更",
+          "description": "ブロックされたサイトに関する質問がメッセージボックス上部のカードではなく、ブロックコマンドの下に短い回答として表示されるよう変更しました。"
+        },
+        {
+          "title": "VSCode：ツールのテレメトリオフ対応拡張",
+          "description": "タブ一覧取得と最近の端末コマンド読み取りツールがテレメトリオフ時にも動作し、最初のツールは Bedrock、Vertex、Foundry でも利用可能になりました。"
+        },
+        {
+          "title": "VSCode：Anthropic Console サインイン変更",
+          "description": "ほとんどの環境でサインイン時に API キーが自動作成されなくなりました。必要な場合は \"Anthropic Console (API key)\" を選択してください。"
+        },
+        {
+          "title": "Claude Code on the web：`with-network-secrets` オプション追加",
+          "description": "クラウド環境セットアップスクリプトでネットワークシークレットを使用する際、コマンド前に `with-network-secrets` を付けることで会社独自レジストリ等のシークレットを利用できます。"
+        },
+        {
+          "title": "Claude Code on the web：自動チェックの誤作動修正",
+          "description": "サブエージェントがまだ作業中でも、Claude がコミット・プッシュを指示する自動チェックが頻繁に出る問題を修正しました。"
+        },
+        {
+          "title": "Claude Code on the web：スケジュールタスク通知改善",
+          "description": "タスク開始時だけでなく、失敗した場合（利用上限除く）にも通知されるようになり、再度正常に動作するまでの通知が1回だけになるよう改善しました。"
+        },
+        {
+          "title": "Claude Code on the web：レガシー暗号接続の廃止通知",
+          "description": "DSA またはオリジナル Diffie‑Hellman のみをサポートするサーバーへのクラウドセッション接続は、2027年1月4日以降に終了します。期限までにサーバーを更新してください。"
+        },
+        {
+          "title": "Code Review：コスト CSV に Pull request 行追加",
+          "description": "Code Review 管理設定のコスト CSV に \"Pull request\" の選択肢を追加し、対象期間の各プルリクエストごとに行が生成され、レビュー回数とコストが記載されます。"
+        },
+        {
+          "title": "Code Review：エラー検出範囲変更",
+          "description": "コンパイラや型チェッカーが捕捉できるエラーは検索対象から外れ、実行時に現れるバグにコメントが集中するよう変更しました。"
+        }
+      ]
+    },
+    {
+      "category": "バグ修正",
+      "items": [
+        {
+          "title": "macOS での無効な `sandbox` 値による全サイトブロック修正",
+          "description": "`false` などの無効な管理 `sandbox` 値が macOS でサンドボックスをオンにし全サイトをブロックしていた問題を修正（2.1.352 のリグレッション）。"
+        },
+        {
+          "title": "プラグイン削除時の設定・シークレット保持バグ修正",
+          "description": "古いマーケットプレイスで削除されたプラグインが `forceRemoveDeletedPlugins` がオンのときに、`pluginRedirects` が移行できず設定・シークレット・データが削除されていた問題を修正しました。"
+        },
+        {
+          "title": "フォルダ名変更・削除時のサブエージェント開始バグ修正",
+          "description": "Claude Code が開始されたフォルダがリネームまたは削除された後、空フォルダでサブエージェントが起動していた問題を修正（2.1.348 のリグレッション）。"
+        },
+        {
+          "title": "`--teleport` のブランチ切替バグ修正",
+          "description": "`--teleport` がクラウドセッションのブランチを外部プッシュ後に切替えず、セッション自身の最終コミットを使用しなかった問題を修正（2.1.348 のリグレッション）。"
+        },
+        {
+          "title": "Bash ツールの `find` コマンド安全化",
+          "description": "`-prune` と `-delete` を同時に使用する `find` コマンドが除外フォルダ内のファイルを削除していた問題を修正し、現在は拒否されます（macOS と Linux）。"
+        },
+        {
+          "title": "`/rewind` のファイル上書き・削除バグ修正",
+          "description": "`/resume` 後にチェックポイントがない会話へ `/rewind` した際、前回の会話だけが編集したファイルを上書きまたは削除していた問題を修正しました。"
+        },
+        {
+          "title": "`/rewind` のテキスト復元バグ修正（macOS/Windows）",
+          "description": "コンパクトセッションを再開せずに `/rewind` したとき、macOS と Windows で誤ったテキストが復元される問題、また再開セッションで戻したプロンプトで変更されたファイルがスキップされる問題を修正しました。"
+        },
+        {
+          "title": "Claude の小ファイル編集上書きバグ修正",
+          "description": "小さなファイルで他行を @ メンションした後、Claude が保存済みの編集を上書きしていた問題と、Jupyter ノートブックを Claude が読んでいる間に保存した場合の上書き問題を修正しました。"
+        },
+        {
+          "title": "`claude purge` のプロジェクト混同削除バグ修正",
+          "description": "類似名前のプロジェクトと共有されているメモリやファイルを削除していた `claude purge` を、対象プロジェクトのみを残しリスト表示するよう修正し、サブフォルダのセッション削除も改善しました。"
+        }
+      ]
+    }
+  ],
+  "translatedAt": "2026-12-19T01:57:50.781Z"
+}
