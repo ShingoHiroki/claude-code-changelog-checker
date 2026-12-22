@@ -1,0 +1,47 @@
+{
+  "version": "2.1.354",
+  "tagName": "v2.1.354",
+  "publishedAt": "2026-12-21T19:35:06Z",
+  "releaseUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+  "counts": {
+    "破壊的変更": 1,
+    "新機能": 11,
+    "改善": 6,
+    "その他": 64,
+    "バグ修正": 78
+  },
+  "hasBreakingChanges": true,
+  "sections": [
+    {
+      "category": "破壊的変更",
+      "items": [
+        {
+          "title": "「Sandbox blocked」行を入力上部から削除しました：ブロックされたサイトはブロックされたコマンドの下に表示され、バックグラウンドコマンドが終了したことを示す通知がその数を示します",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "category": "新機能",
+      "items": [
+        {
+          "title": "Claude Opus 5.6 (`claude-opus-5-6`) を追加しました。現在、ほとんどのプランとプロバイダーでデフォルトの Opus モデルになっています — 1M コンテキスト、$4/$20 per Mtok",
+          "description": ""
+        },
+        {
+          "title": "Claude Sonnet 5.6 (`claude-sonnet-5-6`) を追加しました。現在、ほとんどのプランとプロバイダーでデフォルトの Sonnet モデルになっています — 1M コンテキスト、$2/$10 per Mtok",
+          "description": ""
+        },
+        {
+          "title": "Google Cloud の Agent Platform (Vertex) と Google Cloud の Claude Models（Anthropic 管理）で Opus 5.6 用の高速モードを追加しました",
+          "description": ""
+        },
+        {
+          "title": "ローカルファイルをサポートするコネクタ",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "translatedAt": "2026-12-22T03:45:48.979Z"
+}
